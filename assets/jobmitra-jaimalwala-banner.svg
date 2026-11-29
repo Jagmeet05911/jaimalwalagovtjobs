@@ -1,60 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 340" role="img" aria-labelledby="title desc">
-<title id="title">IndoJobAlert — ਤੁਹਾਡੀ ਮਿਹਨਤ, ਤੁਹਾਡੀ ਮੰਜ਼ਿਲ</title>
-<desc id="desc">A clean, wide and short motivational banner for jobs, learning and career success.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 500" role="img" aria-labelledby="title desc">
+<title id="title">IndoJobAlert — Your Dream, Your Career, Your Future</title>
+<desc id="desc">A wide motivational career banner with a sunrise, learning book, upward career steps, success arrow and IndoJobAlert branding.</desc>
 <defs>
- <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#061638"/><stop offset=".52" stop-color="#0b3472"/><stop offset="1" stop-color="#071b45"/></linearGradient>
- <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0a6"/><stop offset=".52" stop-color="#ffc43d"/><stop offset="1" stop-color="#dc8c13"/></linearGradient>
- <linearGradient id="white" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dbe9ff"/></linearGradient>
- <radialGradient id="sun"><stop stop-color="#ffe9a0" stop-opacity=".45"/><stop offset="1" stop-color="#ffc43d" stop-opacity="0"/></radialGradient>
- <filter id="soft"><feGaussianBlur stdDeviation="15"/></filter>
+ <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#061747"/><stop offset=".58" stop-color="#1255a2"/><stop offset="1" stop-color="#f6a52c"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff5b5"/><stop offset=".5" stop-color="#ffc52d"/><stop offset="1" stop-color="#d98500"/></linearGradient>
+ <linearGradient id="navy" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#09245e"/><stop offset="1" stop-color="#06143d"/></linearGradient>
+ <linearGradient id="white" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d9e9ff"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="12" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="shadow"><feGaussianBlur in="SourceAlpha" stdDeviation="5"/><feOffset dy="4"/><feComponentTransfer><feFuncA type="linear" slope=".45"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
-<rect width="1600" height="340" rx="24" fill="url(#bg)"/>
-<circle cx="230" cy="170" r="190" fill="url(#sun)"/>
-<circle cx="1370" cy="170" r="190" fill="url(#sun)"/>
-<path d="M0 278Q280 220 520 285T1030 260T1600 270V340H0Z" fill="#04112e" opacity=".42"/>
-<path d="M0 36H1600" stroke="#e9ad2d" stroke-opacity=".42" stroke-width="2"/>
-<style>
- @keyframes sacredCycle {0%,42%{opacity:1}48%,94%{opacity:0}100%{opacity:1}}
- @keyframes logoCycle {0%,42%{opacity:0}48%,94%{opacity:1}100%{opacity:0}}
- .sacred-state{animation:sacredCycle 7s ease-in-out infinite}
- .logo-state{animation:logoCycle 7s ease-in-out infinite}
- @media (prefers-reduced-motion:reduce){.sacred-state,.logo-state{animation:none}.logo-state{opacity:0}.sacred-state{opacity:1}}
-</style>
-<g class="sacred-state" text-anchor="middle" font-family="Noto Sans Gurmukhi,sans-serif" font-weight="800" fill="#ffe7a0">
- <text x="800" y="48" font-size="25">ਸਤਿਨਾਮ ਸ੍ਰੀ ਵਾਹਿਗੁਰੂ</text>
+<rect width="1600" height="500" fill="url(#sky)"/>
+<circle cx="800" cy="225" r="165" fill="#ffd45a" opacity=".16" filter="url(#glow)"/>
+<circle cx="800" cy="225" r="118" fill="url(#gold)" opacity=".92"/>
+<path d="M0 300L120 220 230 295 355 205 480 300 610 210 730 300 860 205 990 300 1120 215 1240 300 1370 210 1500 295 1600 230V500H0Z" fill="#0b367c" opacity=".58"/>
+<path d="M0 335L150 270 280 340 420 255 560 345 710 260 850 345 1000 260 1140 340 1290 260 1450 345 1600 275V500H0Z" fill="#08285f" opacity=".8"/>
+<g font-family="Noto Sans Gurmukhi, Noto Sans Devanagari, sans-serif" font-weight="700" fill="#fff2b0" filter="url(#shadow)">
+ <text x="48" y="57" font-size="31">ਸਤਿਨਾਮ ਸ੍ਰੀ ਵਾਹਿਗੁਰੂ</text>
+ <text x="1552" y="57" font-size="31" text-anchor="end">ॐ नमः शिवाय</text>
 </g>
-<g class="logo-state" transform="translate(800 24)" text-anchor="middle">
- <circle r="21" fill="#09204b" stroke="url(#gold)" stroke-width="3"/>
- <text y="9" font-family="Arial,sans-serif" font-size="23" font-weight="900" fill="#fff">I<tspan fill="#ffc43d">J</tspan></text>
+<g filter="url(#shadow)"><text x="800" y="62" text-anchor="middle" font-family="serif" font-size="42" fill="url(#gold)">ੴ  •  ॐ</text></g>
+<!-- Learning book -->
+<g transform="translate(62 145)" filter="url(#shadow)">
+ <path d="M0 20Q80 -5 158 26V170Q80 139 0 164Z" fill="#fff" stroke="#ffc52d" stroke-width="5"/>
+ <path d="M158 26Q238 -5 316 20V164Q238 139 158 170Z" fill="#f6f8ff" stroke="#ffc52d" stroke-width="5"/>
+ <path d="M158 26V170" stroke="#0a347b" stroke-width="5"/>
+ <g fill="#123b82" font-family="Georgia,serif" font-size="27" font-weight="700" text-anchor="middle"><text x="79" y="76">Learn</text><text x="79" y="111">Grow</text><text x="79" y="146">Achieve</text><text x="237" y="76">Learn</text><text x="237" y="111">Grow</text><text x="237" y="146">Achieve</text></g>
 </g>
-<!-- Left: knowledge and new beginnings -->
-<g transform="translate(86 85)">
- <circle cx="94" cy="76" r="72" fill="url(#sun)"/>
- <path d="M94 16V-1M44 31L31 18M144 31L157 18" stroke="url(#gold)" stroke-width="6" stroke-linecap="round"/>
- <path d="M22 128Q57 105 94 126Q131 105 166 128V197Q129 175 94 196Q59 175 22 197Z" fill="#f8fbff" stroke="url(#gold)" stroke-width="5" stroke-linejoin="round"/>
- <path d="M94 126V196" stroke="#1b4b8b" stroke-width="4"/>
- <path d="M43 146Q64 139 78 146M110 146Q124 139 145 146M43 163Q64 156 78 163M110 163Q124 156 145 163" fill="none" stroke="#8aa8d1" stroke-width="4" stroke-linecap="round"/>
- <path d="M18 210H170" stroke="#e9ad2d" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+<!-- Steps and climber -->
+<g filter="url(#shadow)">
+ <path d="M455 338H590V302H715V266H840V230H965V338Z" fill="#071a48" stroke="#f6bd28" stroke-width="4"/>
+ <g fill="#fff" font-family="Arial,sans-serif" font-weight="700" font-size="23" text-anchor="middle"><text x="522" y="326">Dream Big</text><text x="652" y="290">Prepare Well</text><text x="777" y="254">Get Success</text></g>
+ <circle cx="706" cy="132" r="20" fill="#07142e"/>
+ <path d="M695 154L670 202 705 220 735 185 750 153 730 146 716 177 706 168 716 145Z" fill="#07142e"/>
+ <path d="M680 195L645 234 657 243 699 211M727 181L755 207 766 198 746 164" stroke="#07142e" stroke-width="15" stroke-linecap="round"/>
+ <path d="M705 215L689 267M710 215L745 264" stroke="#07142e" stroke-width="17" stroke-linecap="round"/>
+ <path d="M735 270Q880 180 1040 160T1265 95" fill="none" stroke="url(#gold)" stroke-width="19" stroke-linecap="round"/>
+ <path d="M1225 82L1280 88 1268 143" fill="none" stroke="url(#gold)" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<!-- Main brand -->
-<g text-anchor="middle">
- <text x="800" y="112" font-family="Noto Sans Gurmukhi,sans-serif" font-size="31" font-weight="800" fill="#ffe39a">ੴ</text>
- <text x="800" y="178" font-family="Noto Sans Devanagari,Noto Sans Gurmukhi,sans-serif" font-size="67" font-weight="900" fill="url(#white)">ਜੈ ਮਹਾਕਾਲ</text>
- <text x="800" y="218" font-family="Noto Sans Devanagari,sans-serif" font-size="31" font-weight="800" fill="#ffc43d">ॐ</text>
- <path d="M510 232H1090" stroke="url(#gold)" stroke-width="3" stroke-linecap="round" opacity=".85"/>
- <text x="800" y="278" font-family="Arial,sans-serif" font-size="43" font-weight="900" letter-spacing="-1" fill="url(#white)">Indo<tspan fill="url(#gold)">Job</tspan><tspan fill="url(#white)">Alert</tspan></text>
-</g>
-<!-- Right: career climb and achievement flag -->
-<g transform="translate(1270 72)">
- <path d="M0 220H55V185H108V150H161V115H214" fill="none" stroke="#e9ad2d" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
- <path d="M192 93L220 115 192 137" fill="none" stroke="url(#gold)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
- <path d="M205 111V34" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
- <path d="M208 36L268 53L208 72Z" fill="url(#gold)"/>
- <circle cx="105" cy="91" r="15" fill="#fff"/>
- <path d="M105 111L89 151L118 166L137 132" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
- <path d="M94 151L74 184M116 163L143 190" stroke="#fff" stroke-width="13" stroke-linecap="round"/>
- <path d="M91 126L66 143M123 128L145 105" stroke="#fff" stroke-width="11" stroke-linecap="round"/>
-</g>
-<path d="M32 311H1568" stroke="#e9ad2d" stroke-opacity=".65" stroke-width="2"/>
-<text x="800" y="331" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" letter-spacing="4" fill="#dce8fb">GOVERNMENT JOBS  •  PRIVATE JOBS  •  CAREER UPDATES</text>
+<!-- Success silhouettes -->
+<g fill="#061638" opacity=".95"><circle cx="1350" cy="194" r="24"/><path d="M1317 226Q1350 205 1383 226L1398 342H1302Z"/><path d="M1320 230L1280 176 1268 184 1300 260M1380 230L1415 168 1427 174 1401 264" stroke="#061638" stroke-width="18" stroke-linecap="round"/><circle cx="1450" cy="220" r="19"/><path d="M1424 248Q1450 232 1476 248L1486 342H1414Z"/></g>
+<!-- Brand panel -->
+<rect x="26" y="355" width="1548" height="116" rx="32" fill="url(#navy)" stroke="url(#gold)" stroke-width="7" filter="url(#shadow)"/>
+<circle cx="118" cy="413" r="48" fill="#071a48" stroke="url(#gold)" stroke-width="7"/>
+<text x="118" y="432" text-anchor="middle" font-family="Georgia,serif" font-size="59" font-weight="700" fill="url(#gold)">IJ</text>
+<text x="205" y="432" font-family="Arial,sans-serif" font-size="76" font-weight="900" letter-spacing="-2" fill="url(#white)">Indo<tspan fill="#ffc52d">Job</tspan><tspan fill="url(#white)">Alert</tspan></text>
+<path d="M910 375V451" stroke="#ffc52d" stroke-width="3" opacity=".8"/>
+<text x="1240" y="402" text-anchor="middle" font-family="Noto Sans Gurmukhi,sans-serif" font-size="31" font-weight="900" fill="#ffe28a">ਤੁਹਾਡੀ ਮਿਹਨਤ, ਤੁਹਾਡੀ ਮੰਜ਼ਿਲ</text>
+<text x="1240" y="440" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="700" letter-spacing="1.5" fill="#fff">YOUR DREAM • YOUR CAREER • YOUR FUTURE</text>
 </svg>
