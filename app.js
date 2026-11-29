@@ -329,7 +329,7 @@
     });
     $("memberSignoutBtn")?.addEventListener("click",async()=>{
       try{if(memberToken)await fetch(SUPABASE_URL+"/auth/v1/logout",{method:"POST",headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+memberToken}});}catch(_){}
-      memberToken="";memberUser=null;localStorage.removeItem(MEMBER_SESSION_KEY);saved=read("jg_guest_saved_v1",[]);write(KEYS.saved,saved);updateAccountVisibility();renderAll();setAccountMessage("You have signed out.");
+      memberToken="";memberUser=null;localStorage.removeItem(MEMBER_SESSION_KEY);activeChatInquiry=null;localStorage.removeItem(CHAT_PENDING_KEY);saved=read("jg_guest_saved_v1",[]);write(KEYS.saved,saved);updateAccountVisibility();renderAll();setAccountMessage("You have signed out.");
     });
   }
   async function initializeMemberSession(){
