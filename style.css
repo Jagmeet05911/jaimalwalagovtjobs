@@ -1397,3 +1397,21 @@ img,video,iframe{max-width:100%}
 .account-history-item:last-child{border-bottom:0}
 .account-history-item p{margin:5px 0}
 @media(max-width:680px){.account-auth-grid{grid-template-columns:1fr}.account-profile-head{align-items:flex-start;flex-direction:column}}
+
+
+/* FIX: show the complete banner artwork, including the ribbon below IndoJobAlert. */
+body>.brand-banner{
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible!important;
+}
+body>.brand-banner>img{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  object-fit:contain!important;
+  object-position:center!important;
+}
