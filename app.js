@@ -45,7 +45,7 @@
     if (authenticated) {
       if (!accessToken) throw new Error("Please sign in to the Admin Panel first.");
       headers.Authorization = "Bearer " + accessToken;
-    } else if (adminUser && accessToken || memberToken || accessToken) {
+    } else if (!headers.Authorization && (adminUser && accessToken || memberToken || accessToken)) {
       headers.Authorization = "Bearer " + ((adminUser && accessToken) ? accessToken : (memberToken || accessToken));
     }
     const response = await fetch(SUPABASE_URL + path, { ...options, headers });
@@ -54,6 +54,11 @@
     try { data = body ? JSON.parse(body) : null; } catch (_) {}
     if (!response.ok) throw new Error(data?.message || data?.msg || data?.error_description || "Database request failed (" + response.status + ")");
     return data;
+  }
+
+  async function memberSupa(path,options={}){
+    if(!memberToken)throw new Error("Please sign in to your IndoJobAlert account.");
+    return supa(path,{...options,headers:{...(options.headers||{}),Authorization:"Bearer "+memberToken}});
   }
 
   // Count a browser once per local calendar day and keep page views private to the admin.
@@ -249,38 +254,38 @@
   async function ensureMemberProfile(displayName){
     if(!memberUser||!memberToken)return;
     const name=String(displayName||memberUser.profile?.display_name||memberUser.user_metadata?.display_name||"").slice(0,80);
-    const rows=await supa("/rest/v1/profiles?on_conflict=id",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=representation"},body:JSON.stringify({id:memberUser.id,display_name:name,updated_at:new Date().toISOString()})});
+    const rows=await memberSupa("/rest/v1/profiles?on_conflict=id",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=representation"},body:JSON.stringify({id:memberUser.id,display_name:name,updated_at:new Date().toISOString()})});
     memberUser.profile=Array.isArray(rows)?rows[0]||{display_name:name}:{display_name:name};
   }
   async function recordMemberActivity(type,jobId,details){
     if(!memberUser||!memberToken)return;
-    try{await supa("/rest/v1/user_job_history",{method:"POST",headers:{Prefer:"return=minimal"},body:JSON.stringify({user_id:memberUser.id,activity_type:type,job_id:jobId?String(jobId):null,details:String(details||"").slice(0,300)||null})});}
+    try{await memberSupa("/rest/v1/user_job_history",{method:"POST",headers:{Prefer:"return=minimal"},body:JSON.stringify({user_id:memberUser.id,activity_type:type,job_id:jobId?String(jobId):null,details:String(details||"").slice(0,300)||null})});}
     catch(error){console.warn("Member activity could not be saved:",error);}
   }
   async function persistMemberSavedJob(jobId,isSaved){
     if(!memberUser||!memberToken)return;
     try{
-      if(isSaved)await supa("/rest/v1/user_saved_jobs",{method:"POST",headers:{Prefer:"resolution=ignore-duplicates,return=minimal"},body:JSON.stringify({user_id:memberUser.id,job_id:String(jobId)})});
-      else await supa("/rest/v1/user_saved_jobs?user_id=eq."+encodeURIComponent(memberUser.id)+"&job_id=eq."+encodeURIComponent(String(jobId)),{method:"DELETE",headers:{Prefer:"return=minimal"}});
+      if(isSaved)await memberSupa("/rest/v1/user_saved_jobs",{method:"POST",headers:{Prefer:"resolution=ignore-duplicates,return=minimal"},body:JSON.stringify({user_id:memberUser.id,job_id:String(jobId)})});
+      else await memberSupa("/rest/v1/user_saved_jobs?user_id=eq."+encodeURIComponent(memberUser.id)+"&job_id=eq."+encodeURIComponent(String(jobId)),{method:"DELETE",headers:{Prefer:"return=minimal"}});
     }catch(error){console.warn("Cloud saved-job sync failed:",error);toast("Saved locally, but account sync failed. Please try again.");}
   }
   async function loadMemberDashboard(){
     if(!memberUser||!memberToken)return;
     try{
-      const profileRows=await supa("/rest/v1/profiles?select=display_name&id=eq."+encodeURIComponent(memberUser.id)+"&limit=1");
+      const profileRows=await memberSupa("/rest/v1/profiles?select=display_name&id=eq."+encodeURIComponent(memberUser.id)+"&limit=1");
       memberUser.profile=Array.isArray(profileRows)?profileRows[0]||{}:{};
-      const cloudSaved=await supa("/rest/v1/user_saved_jobs?select=job_id,created_at&user_id=eq."+encodeURIComponent(memberUser.id)+"&order=created_at.desc");
+      const cloudSaved=await memberSupa("/rest/v1/user_saved_jobs?select=job_id,created_at&user_id=eq."+encodeURIComponent(memberUser.id)+"&order=created_at.desc");
       const guestSaved=read("jg_guest_saved_v1",saved);
       const ids=[...new Set([...(Array.isArray(cloudSaved)?cloudSaved:[]).map(row=>String(row.job_id)),...(Array.isArray(guestSaved)?guestSaved:[]).map(String)])];
       saved=ids;write(KEYS.saved,saved);
       for(const id of ids)await persistMemberSavedJob(id,true);
       write("jg_guest_saved_v1",[]);
       renderAll();updateAccountVisibility();
-      const history=await supa("/rest/v1/user_job_history?select=id,job_id,activity_type,details,created_at&user_id=eq."+encodeURIComponent(memberUser.id)+"&order=created_at.desc&limit=30");
+      const history=await memberSupa("/rest/v1/user_job_history?select=id,job_id,activity_type,details,created_at&user_id=eq."+encodeURIComponent(memberUser.id)+"&order=created_at.desc&limit=30");
       const historyNode=$("accountJobHistory"),historyEmpty=$("accountHistoryEmpty");
       if(historyNode)historyNode.innerHTML=(Array.isArray(history)?history:[]).map(row=>'<div class="account-history-item"><strong>'+escapeHtml(row.activity_type==="view"?"Viewed job":row.activity_type==="apply"?"Apply link opened":"Search")+'</strong><p>'+escapeHtml(row.details||row.job_id||"")+'</p><small>'+escapeHtml(new Date(row.created_at).toLocaleString())+'</small></div>').join("");
       if(historyEmpty)historyEmpty.classList.toggle("hidden",!!(history&&history.length));
-      const chat=await supa("/rest/v1/support_inquiries?select=id,question,status,admin_reply,created_at,replied_at&user_id=eq."+encodeURIComponent(memberUser.id)+"&order=created_at.desc&limit=30");
+      const chat=await memberSupa("/rest/v1/support_inquiries?select=id,question,status,admin_reply,created_at,replied_at&user_id=eq."+encodeURIComponent(memberUser.id)+"&order=created_at.desc&limit=30");
       const chatNode=$("accountChatHistory"),chatEmpty=$("accountChatEmpty");
       if(chatNode)chatNode.innerHTML=(Array.isArray(chat)?chat:[]).map(row=>'<div class="account-history-item"><strong>ਤੁਹਾਡਾ ਸਵਾਲ</strong><p>'+escapeHtml(row.question||"")+'</p><small>'+escapeHtml(new Date(row.created_at).toLocaleString())+'</small>'+(row.admin_reply?'<p><strong>Admin ਜਵਾਬ:</strong> '+escapeHtml(row.admin_reply)+'</p>':'<p class="muted">ਜਵਾਬ ਦੀ ਉਡੀਕ ਹੈ</p>')+'</div>').join("");
       if(chatEmpty)chatEmpty.classList.toggle("hidden",!!(chat&&chat.length));
@@ -328,8 +333,13 @@
       const session=JSON.parse(localStorage.getItem(MEMBER_SESSION_KEY)||"null");
       if(session?.access_token){
         memberToken=session.access_token;
-        const response=await fetch(SUPABASE_URL+"/auth/v1/user",{headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+memberToken}});
-        const user=await response.json();
+        let response=await fetch(SUPABASE_URL+"/auth/v1/user",{headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+memberToken}});
+        let user=await response.json();
+        if(!response.ok&&session.refresh_token){
+          const refreshed=await fetch(SUPABASE_URL+"/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:{apikey:SUPABASE_KEY,"Content-Type":"application/json"},body:JSON.stringify({refresh_token:session.refresh_token})});
+          const fresh=await refreshed.json();
+          if(refreshed.ok&&fresh.access_token){memberToken=fresh.access_token;session.access_token=fresh.access_token;session.refresh_token=fresh.refresh_token;localStorage.setItem(MEMBER_SESSION_KEY,JSON.stringify(session));response=await fetch(SUPABASE_URL+"/auth/v1/user",{headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+memberToken}});user=await response.json();}
+        }
         if(response.ok&&user?.id){memberUser=user;await loadMemberDashboard();}
         else{memberToken="";localStorage.removeItem(MEMBER_SESSION_KEY);}
       }
@@ -960,6 +970,7 @@
           persistMemberSavedJob(id,saved.includes(id));
 
           renderAll();
+          if(memberUser&&$("profileView")&&!$("profileView").classList.contains("hidden"))loadMemberDashboard();
         });
       });
   }
