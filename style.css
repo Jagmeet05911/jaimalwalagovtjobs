@@ -1014,3 +1014,106 @@ body>.brand-banner>img{
 .tabs #admitTab{order:7!important;margin:0 2px!important}
 .tabs #adminTab{order:8!important;margin:0 2px!important}
 .tabs #portalSearchForm{order:9!important}
+
+
+/* 2026-11-29 final responsive layout correction */
+.brand-banner{
+  display:block!important;
+  width:100%!important;
+  max-width:1600px!important;
+  margin:0 auto 12px!important;
+  overflow:hidden!important;
+}
+.brand-banner img{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  object-fit:contain!important;
+  object-position:center!important;
+}
+#homeView{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(270px,310px)!important;
+  align-items:start!important;
+  gap:18px!important;
+  width:100%!important;
+}
+#homeView>.home-welcome{
+  grid-column:1!important;
+  grid-row:1!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:22px 24px!important;
+  align-self:start!important;
+}
+#homeView>.home-vertical-notice{
+  grid-column:2!important;
+  grid-row:1!important;
+  width:100%!important;
+  max-width:310px!important;
+  height:430px!important;
+  margin:0!important;
+  align-self:start!important;
+}
+#homeView .home-main-options{
+  width:100%!important;
+  max-width:none!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:10px!important;
+}
+#homeView .home-main-options .home-shortcut{
+  min-width:0!important;
+  padding:13px!important;
+}
+@media(max-width:900px){
+  #homeView{
+    display:flex!important;
+    flex-direction:column!important;
+    gap:14px!important;
+  }
+  #homeView>.home-welcome{
+    width:100%!important;
+    margin:0!important;
+  }
+  #homeView>.home-vertical-notice{
+    width:100%!important;
+    max-width:none!important;
+    height:230px!important;
+    margin:0!important;
+    align-self:stretch!important;
+  }
+}
+@media(max-width:650px){
+  .brand-banner{margin-bottom:8px!important}
+  .site-header{
+    flex-wrap:wrap!important;
+    align-items:center!important;
+    padding:10px 12px!important;
+  }
+  .header-actions{
+    width:100%!important;
+    align-items:flex-start!important;
+    flex-direction:row!important;
+    flex-wrap:wrap!important;
+    gap:8px!important;
+  }
+  .tabs{
+    justify-content:flex-start!important;
+    padding:8px 10px!important;
+    gap:5px!important;
+  }
+  .tabs .tab{
+    flex:1 1 auto!important;
+    min-width:max-content!important;
+  }
+  #homeView>.home-welcome{
+    padding:16px 12px!important;
+  }
+  #homeView .home-main-options{
+    grid-template-columns:1fr!important;
+  }
+}
