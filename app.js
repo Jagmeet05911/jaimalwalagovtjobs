@@ -287,8 +287,13 @@
       if(historyEmpty)historyEmpty.classList.toggle("hidden",!!(history&&history.length));
       const chat=await memberSupa("/rest/v1/support_inquiries?select=id,question,status,admin_reply,created_at,replied_at&user_id=eq."+encodeURIComponent(memberUser.id)+"&order=created_at.desc&limit=30");
       const chatNode=$("accountChatHistory"),chatEmpty=$("accountChatEmpty");
-      if(chatNode)chatNode.innerHTML=(Array.isArray(chat)?chat:[]).map(row=>'<div class="account-history-item"><strong>ਤੁਹਾਡਾ ਸਵਾਲ</strong><p>'+escapeHtml(row.question||"")+'</p><small>'+escapeHtml(new Date(row.created_at).toLocaleString())+'</small>'+(row.admin_reply?'<p><strong>Admin ਜਵਾਬ:</strong> '+escapeHtml(row.admin_reply)+'</p>':'<p class="muted">ਜਵਾਬ ਦੀ ਉਡੀਕ ਹੈ</p>')+'</div>').join("");
-      if(chatEmpty)chatEmpty.classList.toggle("hidden",!!(chat&&chat.length));
+      const chatCards=await Promise.all((Array.isArray(chat)?chat:[]).map(async row=>{
+        const visitorLang=normalizeChatLanguage(row.language||"en");
+        const reply=row.admin_reply?await translateChatText(row.admin_reply,visitorLang,"pa"):"";
+        return '<div class="account-history-item"><strong>Your question</strong><p>'+escapeHtml(row.question||"")+'</p><small>'+escapeHtml(new Date(row.created_at).toLocaleString())+'</small>'+(reply?'<p><strong>Admin reply:</strong> '+escapeHtml(reply)+'</p>':'<p class="muted">Waiting for a reply</p>')+'</div>';
+      }));
+      if(chatNode)chatNode.innerHTML=chatCards.join("");
+      if(chatEmpty)chatEmpty.classList.toggle("hidden",chatCards.length>0);
       const savedNode=$("accountSavedJobs"),savedEmpty=$("accountSavedEmpty");
       const savedJobs=jobs.filter(job=>saved.includes(String(job.id))&&job.status==="published");
       if(savedNode)savedNode.innerHTML=savedJobs.map(jobCard).join("");
@@ -307,7 +312,7 @@
       event.preventDefault();const button=$("memberSignupForm").querySelector('button[type="submit"]');button.disabled=true;setAccountMessage("Creating your account…");
       const name=$("memberSignupName").value.trim(),email=$("memberSignupEmail").value.trim(),password=$("memberSignupPassword").value;
       try{
-        const result=await fetch(SUPABASE_URL+"/auth/v1/signup?redirect_to="+encodeURIComponent(location.origin+location.pathname),{method:"POST",headers:{apikey:SUPABASE_KEY,"Content-Type":"application/json"},body:JSON.stringify({email,password,data:{display_name:name}})});
+        const result=await fetch(SUPABASE_URL+"/auth/v1/signup",{method:"POST",headers:{apikey:SUPABASE_KEY,"Content-Type":"application/json"},body:JSON.stringify({email,password,data:{display_name:name}})});
         const data=await result.json();if(!result.ok)throw new Error(data.msg||data.message||data.error_description||"Sign up failed");
         $("memberSignupPassword").value="";
         if(data.access_token){await activateMemberSession(data,name);setAccountMessage("Account created successfully. Welcome!");}
