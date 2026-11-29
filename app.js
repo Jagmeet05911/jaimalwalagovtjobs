@@ -7,7 +7,10 @@
   const SUPABASE_URL = "https://kbebdetnhfkxnkpdiefd.supabase.co";
   const SUPABASE_KEY = "sb_publishable_51mCCN-NaaylwYSnLyFk2Q_Uovo2lY_";
   const SESSION_KEY = "jg_supabase_session_v1";
+  const MEMBER_SESSION_KEY = "jg_member_session_v1";
   let accessToken = "";
+  let memberToken = "";
+  let memberUser = null;
   let adminUser = null;
   let cloudReady = false;
 
@@ -42,8 +45,8 @@
     if (authenticated) {
       if (!accessToken) throw new Error("Please sign in to the Admin Panel first.");
       headers.Authorization = "Bearer " + accessToken;
-    } else if (accessToken) {
-      headers.Authorization = "Bearer " + accessToken;
+    } else if (memberToken || accessToken) {
+      headers.Authorization = "Bearer " + (memberToken || accessToken);
     }
     const response = await fetch(SUPABASE_URL + path, { ...options, headers });
     const body = await response.text();
@@ -231,6 +234,109 @@
     }
   }
 
+
+  function setAccountMessage(message,isError=false){
+    const node=$("accountAuthMessage");if(node){node.textContent=message;node.style.color=isError?"#b42318":"";}
+  }
+  function updateAccountVisibility(){
+    $("accountAuthPanel")?.classList.toggle("hidden",!!memberUser);
+    $("accountDashboard")?.classList.toggle("hidden",!memberUser);
+    if(memberUser){
+      $("accountDisplayName").textContent=memberUser.profile?.display_name||memberUser.user_metadata?.display_name||memberUser.email||"My Profile";
+      $("accountEmail").textContent=memberUser.email||"";
+    }
+  }
+  async function ensureMemberProfile(displayName){
+    if(!memberUser||!memberToken)return;
+    const name=String(displayName||memberUser.profile?.display_name||memberUser.user_metadata?.display_name||"").slice(0,80);
+    const rows=await supa("/rest/v1/profiles?on_conflict=id",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=representation"},body:JSON.stringify({id:memberUser.id,display_name:name,updated_at:new Date().toISOString()})});
+    memberUser.profile=Array.isArray(rows)?rows[0]||{display_name:name}:{display_name:name};
+  }
+  async function recordMemberActivity(type,jobId,details){
+    if(!memberUser||!memberToken)return;
+    try{await supa("/rest/v1/user_job_history",{method:"POST",headers:{Prefer:"return=minimal"},body:JSON.stringify({user_id:memberUser.id,activity_type:type,job_id:jobId?String(jobId):null,details:String(details||"").slice(0,300)||null})});}
+    catch(error){console.warn("Member activity could not be saved:",error);}
+  }
+  async function persistMemberSavedJob(jobId,isSaved){
+    if(!memberUser||!memberToken)return;
+    try{
+      if(isSaved)await supa("/rest/v1/user_saved_jobs",{method:"POST",headers:{Prefer:"resolution=ignore-duplicates,return=minimal"},body:JSON.stringify({user_id:memberUser.id,job_id:String(jobId)})});
+      else await supa("/rest/v1/user_saved_jobs?user_id=eq."+encodeURIComponent(memberUser.id)+"&job_id=eq."+encodeURIComponent(String(jobId)),{method:"DELETE",headers:{Prefer:"return=minimal"}});
+    }catch(error){console.warn("Cloud saved-job sync failed:",error);toast("Saved locally, but account sync failed. Please try again.");}
+  }
+  async function loadMemberDashboard(){
+    if(!memberUser||!memberToken)return;
+    try{
+      const profileRows=await supa("/rest/v1/profiles?select=display_name&id=eq."+encodeURIComponent(memberUser.id)+"&limit=1");
+      memberUser.profile=Array.isArray(profileRows)?profileRows[0]||{}:{};
+      const cloudSaved=await supa("/rest/v1/user_saved_jobs?select=job_id,created_at&user_id=eq."+encodeURIComponent(memberUser.id)+"&order=created_at.desc");
+      const guestSaved=read("jg_guest_saved_v1",saved);
+      const ids=[...new Set([...(Array.isArray(cloudSaved)?cloudSaved:[]).map(row=>String(row.job_id)),...(Array.isArray(guestSaved)?guestSaved:[]).map(String)])];
+      saved=ids;write(KEYS.saved,saved);
+      for(const id of ids)await persistMemberSavedJob(id,true);
+      write("jg_guest_saved_v1",[]);
+      renderAll();updateAccountVisibility();
+      const history=await supa("/rest/v1/user_job_history?select=id,job_id,activity_type,details,created_at&user_id=eq."+encodeURIComponent(memberUser.id)+"&order=created_at.desc&limit=30");
+      const historyNode=$("accountJobHistory"),historyEmpty=$("accountHistoryEmpty");
+      if(historyNode)historyNode.innerHTML=(Array.isArray(history)?history:[]).map(row=>'<div class="account-history-item"><strong>'+escapeHtml(row.activity_type==="view"?"Viewed job":row.activity_type==="apply"?"Apply link opened":"Search")+'</strong><p>'+escapeHtml(row.details||row.job_id||"")+'</p><small>'+escapeHtml(new Date(row.created_at).toLocaleString())+'</small></div>').join("");
+      if(historyEmpty)historyEmpty.classList.toggle("hidden",!!(history&&history.length));
+      const chat=await supa("/rest/v1/support_inquiries?select=id,question,status,admin_reply,created_at,replied_at&user_id=eq."+encodeURIComponent(memberUser.id)+"&order=created_at.desc&limit=30");
+      const chatNode=$("accountChatHistory"),chatEmpty=$("accountChatEmpty");
+      if(chatNode)chatNode.innerHTML=(Array.isArray(chat)?chat:[]).map(row=>'<div class="account-history-item"><strong>ਤੁਹਾਡਾ ਸਵਾਲ</strong><p>'+escapeHtml(row.question||"")+'</p><small>'+escapeHtml(new Date(row.created_at).toLocaleString())+'</small>'+(row.admin_reply?'<p><strong>Admin ਜਵਾਬ:</strong> '+escapeHtml(row.admin_reply)+'</p>':'<p class="muted">ਜਵਾਬ ਦੀ ਉਡੀਕ ਹੈ</p>')+'</div>').join("");
+      if(chatEmpty)chatEmpty.classList.toggle("hidden",!!(chat&&chat.length));
+      const savedNode=$("accountSavedJobs"),savedEmpty=$("accountSavedEmpty");
+      const savedJobs=jobs.filter(job=>saved.includes(String(job.id))&&job.status==="published");
+      if(savedNode)savedNode.innerHTML=savedJobs.map(jobCard).join("");
+      if(savedEmpty)savedEmpty.classList.toggle("hidden",savedJobs.length>0);
+      attachSaveButtons(savedNode);
+    }catch(error){console.warn("Account dashboard load failed:",error);setAccountMessage("Profile data could not load: "+error.message,true);}
+  }
+  async function activateMemberSession(session,displayName){
+    memberToken=session.access_token;memberUser=session.user;
+    localStorage.setItem(MEMBER_SESSION_KEY,JSON.stringify({access_token:session.access_token,refresh_token:session.refresh_token,user:session.user}));
+    await ensureMemberProfile(displayName);updateAccountVisibility();await loadMemberDashboard();
+    if($("chatVisitorName")&&displayName)$("chatVisitorName").value=displayName;
+  }
+  function setupMemberAuth(){
+    $("memberSignupForm")?.addEventListener("submit",async event=>{
+      event.preventDefault();const button=$("memberSignupForm").querySelector('button[type="submit"]');button.disabled=true;setAccountMessage("Creating your account…");
+      const name=$("memberSignupName").value.trim(),email=$("memberSignupEmail").value.trim(),password=$("memberSignupPassword").value;
+      try{
+        const result=await fetch(SUPABASE_URL+"/auth/v1/signup",{method:"POST",headers:{apikey:SUPABASE_KEY,"Content-Type":"application/json"},body:JSON.stringify({email,password,data:{display_name:name}})});
+        const data=await result.json();if(!result.ok)throw new Error(data.msg||data.message||data.error_description||"Sign up failed");
+        $("memberSignupPassword").value="";
+        if(data.access_token){await activateMemberSession(data,name);setAccountMessage("Account created successfully. Welcome!");}
+        else setAccountMessage("Account created. Please verify your email using the link sent to your inbox, then sign in here.");
+      }catch(error){setAccountMessage(error.message,true);}finally{button.disabled=false;}
+    });
+    $("memberSigninForm")?.addEventListener("submit",async event=>{
+      event.preventDefault();const button=$("memberSigninForm").querySelector('button[type="submit"]');button.disabled=true;setAccountMessage("Signing in…");
+      try{
+        const result=await fetch(SUPABASE_URL+"/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:SUPABASE_KEY,"Content-Type":"application/json"},body:JSON.stringify({email:$("memberSigninEmail").value.trim(),password:$("memberSigninPassword").value})});
+        const data=await result.json();if(!result.ok||!data.access_token)throw new Error(data.msg||data.message||data.error_description||"Sign in failed");
+        $("memberSigninPassword").value="";await activateMemberSession(data);setAccountMessage("You are signed in.");
+      }catch(error){setAccountMessage(error.message,true);}finally{button.disabled=false;}
+    });
+    $("memberSignoutBtn")?.addEventListener("click",async()=>{
+      try{if(memberToken)await fetch(SUPABASE_URL+"/auth/v1/logout",{method:"POST",headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+memberToken}});}catch(_){}
+      memberToken="";memberUser=null;localStorage.removeItem(MEMBER_SESSION_KEY);saved=read("jg_guest_saved_v1",[]);write(KEYS.saved,saved);updateAccountVisibility();renderAll();setAccountMessage("You have signed out.");
+    });
+  }
+  async function initializeMemberSession(){
+    setupMemberAuth();
+    try{
+      const session=JSON.parse(localStorage.getItem(MEMBER_SESSION_KEY)||"null");
+      if(session?.access_token){
+        memberToken=session.access_token;
+        const response=await fetch(SUPABASE_URL+"/auth/v1/user",{headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+memberToken}});
+        const user=await response.json();
+        if(response.ok&&user?.id){memberUser=user;await loadMemberDashboard();}
+        else{memberToken="";localStorage.removeItem(MEMBER_SESSION_KEY);}
+      }
+    }catch(_){memberToken="";memberUser=null;localStorage.removeItem(MEMBER_SESSION_KEY);}
+    updateAccountVisibility();
+  }
+
   async function initializeCloud() {
     showAdminLogin();
     try {
@@ -249,6 +355,7 @@
     await loadCloudJobs();
     updateAdminSession();
     if (adminUser) { await loadAutomaticJobs(); await loadPrivateAnalytics(); await loadAdminFeedback(); await loadSupportInbox(); }
+    await initializeMemberSession();
   }
 
   const KEYS = {
@@ -728,6 +835,7 @@
     if (id === "savedView") {
       renderSaved();
     }
+    if (id === "profileView" && memberUser) loadMemberDashboard();
 
     if (id === "privateJobsView") {
       renderPrivateJobs();
@@ -848,6 +956,8 @@
           }
 
           write(KEYS.saved, saved);
+          if(!memberUser)write("jg_guest_saved_v1",saved);
+          persistMemberSavedJob(id,saved.includes(id));
 
           renderAll();
         });
@@ -1817,12 +1927,24 @@
       localDateString();
   }
 
+
+  document.addEventListener("toggle",event=>{
+    const details=event.target;
+    if(details?.matches?.(".job-post-details")&&details.open){
+      const article=details.closest(".job-card"),jobId=article?.id?.replace(/^job-/,""),job=jobs.find(item=>String(item.id)===String(jobId));
+      if(job)recordMemberActivity("view",job.id,job.title+" · "+(job.department||""));
+    }
+  },true);
+  $("searchInput")?.addEventListener("change",()=>{
+    const query=$("searchInput").value.trim();if(query.length>=2)recordMemberActivity("search",null,query);
+  });
   // Record a privacy-conscious Apply Online click in the existing analytics table.
   // The database stores only a random browser key, date and job ID path; no personal details.
   document.addEventListener("click", (event) => {
     const link = event.target.closest("a.apply-online-link");
     if (!link) return;
     const jobId = String(link.dataset.jobId || "unknown").slice(0, 180);
+    const clickedJob=jobs.find(item=>String(item.id)===jobId);if(clickedJob)recordMemberActivity("apply",jobId,clickedJob.title);
     supa("/rest/v1/rpc/record_site_visit", {
       method: "POST",
       body: JSON.stringify({
@@ -1930,7 +2052,8 @@
   async function checkChatAdminReply(){
     if(!activeChatInquiry?.id||!activeChatInquiry?.token||activeChatInquiry.replied)return;
     try{
-      const rows=await supa("/rest/v1/support_inquiries?select=id,status,admin_reply,replied_at&id=eq."+encodeURIComponent(activeChatInquiry.id)+"&limit=1",{headers:{"x-visitor-token":activeChatInquiry.token}});
+      const ownerFilter=activeChatInquiry.user_id?"&user_id=eq."+encodeURIComponent(activeChatInquiry.user_id):"";
+      const rows=await supa("/rest/v1/support_inquiries?select=id,status,admin_reply,replied_at&id=eq."+encodeURIComponent(activeChatInquiry.id)+ownerFilter+"&limit=1",{headers:{"x-visitor-token":activeChatInquiry.token||""}});
       const row=Array.isArray(rows)?rows[0]:null;
       if(row?.admin_reply&&row.status==="answered"){
         const visitorReply=await translateChatText(row.admin_reply,activeChatInquiry.language||chatVisitorLanguage,"pa");
@@ -1969,11 +2092,11 @@
       const inboxQuestion="ਪੰਜਾਬੀ ਅਨੁਵਾਦ (Admin ਲਈ):\n"+(result.translatedQuestion||question)+"\n\nਮੂਲ ਸਵਾਲ ("+chatVisitorLanguage+"): "+question;
       const rows=await supa("/rest/v1/support_inquiries?select=id",{method:"POST",headers:{Prefer:"return=representation","x-visitor-token":token},body:JSON.stringify({
         question:inboxQuestion.slice(0,1500),visitor_name:name.slice(0,60)||null,
-        language:chatVisitorLanguage,status:"pending",visitor_token:token
+        language:chatVisitorLanguage,status:"pending",visitor_token:token,user_id:memberUser?.id||null
       })});
       const savedRow=Array.isArray(rows)?rows[0]:null;
       if(savedRow?.id){
-        activeChatInquiry={id:savedRow.id,token,language:chatVisitorLanguage,replied:false};
+        activeChatInquiry={id:savedRow.id,token,language:chatVisitorLanguage,replied:false,user_id:memberUser?.id||null};
         write(CHAT_PENDING_KEY,activeChatInquiry);
       }
       addChatBubble(await translateChatText("ਇਹ ਸਵਾਲ Admin ਕੋਲ ਭੇਜ ਦਿੱਤਾ ਹੈ। ਤੁਹਾਨੂੰ ਜਵਾਬ ਇਸੇ ਚੈਟ ਵਿੱਚ ਤੁਹਾਡੀ ਭਾਸ਼ਾ ਵਿੱਚ ਮਿਲੇਗਾ।",chatVisitorLanguage,"pa"),"bot");
