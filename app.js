@@ -1877,10 +1877,9 @@
   const CHAT_PENDING_KEY="indojobalert_chat_pending_v1";
   let activeChatInquiry=read(CHAT_PENDING_KEY,null);
   let chatVisitorLanguage=(navigator.language||"en").split("-")[0].toLowerCase();
-  const CHAT_LANGS=new Set(["pa","hi","en","bn","gu","mr","ta","te","ur","fr","de","es","pt","ru","ar","zh","ja","ko","ne","or","as","ml","kn","it","id","th","vi","tr","fa","pl","nl","uk","sw","fil"]);
   function normalizeChatLanguage(code){
     const value=String(code||"en").toLowerCase().split("-")[0];
-    return CHAT_LANGS.has(value)?value:"en";
+    return /^[a-z]{2,3}$/.test(value)?value:"en";
   }
   async function translateChatText(text,target,source="auto"){
     const value=String(text||"").trim();
