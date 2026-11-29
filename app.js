@@ -1887,7 +1887,10 @@
     if(!value)return value;
     const to=normalizeChatLanguage(target);
     if(source!=="auto"&&normalizeChatLanguage(source)===to)return value;
-    if(source==="auto"&&to==="pa"&&/[\u0A00-\u0A7F]/.test(value))return value;
+    if(source==="auto"){
+      if(/[\u0A00-\u0A7F]/.test(value)){chatVisitorLanguage="pa";if(to==="pa")return value;}
+      else if(/[\u0900-\u097F]/.test(value)){chatVisitorLanguage="hi";if(to==="pa")source="auto";}
+    }
     try{
       const params=new URLSearchParams({client:"gtx",sl:source,tl:to,dt:"t",q:value});
       const response=await fetch("https://translate.googleapis.com/translate_a/single?"+params.toString());
