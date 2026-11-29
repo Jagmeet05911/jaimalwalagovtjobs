@@ -15,10 +15,11 @@
 <path d="M0 300L120 220 230 295 355 205 480 300 610 210 730 300 860 205 990 300 1120 215 1240 300 1370 210 1500 295 1600 230V500H0Z" fill="#0b367c" opacity=".58"/>
 <path d="M0 335L150 270 280 340 420 255 560 345 710 260 850 345 1000 260 1140 340 1290 260 1450 345 1600 275V500H0Z" fill="#08285f" opacity=".8"/>
 <g font-family="Noto Sans Gurmukhi, Noto Sans Devanagari, sans-serif" font-weight="700" fill="#fff2b0" filter="url(#shadow)">
+ <animate attributeName="opacity" values="1;0.28;1" dur="1.8s" repeatCount="indefinite"/>
  <text x="48" y="57" font-size="31">ਸਤਿਨਾਮ ਸ੍ਰੀ ਵਾਹਿਗੁਰੂ</text>
  <text x="1552" y="57" font-size="31" text-anchor="end">ॐ नमः शिवाय</text>
 </g>
-<g filter="url(#shadow)"><text x="800" y="62" text-anchor="middle" font-family="serif" font-size="42" fill="url(#gold)">ੴ  •  ॐ</text></g>
+<g filter="url(#shadow)"><animate attributeName="opacity" values="1;0.3;1" dur="1.8s" begin="0.3s" repeatCount="indefinite"/><text x="800" y="62" text-anchor="middle" font-family="serif" font-size="42" fill="url(#gold)">ੴ  •  ॐ</text></g>
 <!-- Learning book -->
 <g transform="translate(62 145)" filter="url(#shadow)">
  <path d="M0 20Q80 -5 158 26V170Q80 139 0 164Z" fill="#fff" stroke="#ffc52d" stroke-width="5"/>
@@ -41,9 +42,9 @@
 <g fill="#061638" opacity=".95"><circle cx="1350" cy="194" r="24"/><path d="M1317 226Q1350 205 1383 226L1398 342H1302Z"/><path d="M1320 230L1280 176 1268 184 1300 260M1380 230L1415 168 1427 174 1401 264" stroke="#061638" stroke-width="18" stroke-linecap="round"/><circle cx="1450" cy="220" r="19"/><path d="M1424 248Q1450 232 1476 248L1486 342H1414Z"/></g>
 <!-- Brand panel -->
 <rect x="26" y="355" width="1548" height="116" rx="32" fill="url(#navy)" stroke="url(#gold)" stroke-width="7" filter="url(#shadow)"/>
-<circle cx="118" cy="413" r="48" fill="#071a48" stroke="url(#gold)" stroke-width="7"/>
-<text x="118" y="432" text-anchor="middle" font-family="Georgia,serif" font-size="59" font-weight="700" fill="url(#gold)">IJ</text>
-<text x="205" y="432" font-family="Arial,sans-serif" font-size="76" font-weight="900" letter-spacing="-2" fill="url(#white)">Indo<tspan fill="#ffc52d">Job</tspan><tspan fill="url(#white)">Alert</tspan></text>
+<circle cx="118" cy="413" r="48" fill="#071a48" stroke="url(#gold)" stroke-width="7"><animate attributeName="opacity" values="1;0.25;1" dur="1.8s" begin="0.15s" repeatCount="indefinite"/></circle>
+<text x="118" y="432" text-anchor="middle" font-family="Georgia,serif" font-size="59" font-weight="700" fill="url(#gold)">IJ<animate attributeName="opacity" values="1;0.25;1" dur="1.8s" begin="0.15s" repeatCount="indefinite"/></text>
+<text x="205" y="432" font-family="Arial,sans-serif" font-size="76" font-weight="900" letter-spacing="-2" fill="url(#white)">Indo<tspan fill="#ffc52d">Job</tspan><tspan fill="url(#white)">Alert</tspan><animate attributeName="opacity" values="1;0.25;1" dur="1.8s" begin="0.15s" repeatCount="indefinite"/></text>
 <path d="M910 375V451" stroke="#ffc52d" stroke-width="3" opacity=".8"/>
 <text x="1240" y="402" text-anchor="middle" font-family="Noto Sans Gurmukhi,sans-serif" font-size="31" font-weight="900" fill="#ffe28a">ਤੁਹਾਡੀ ਮਿਹਨਤ, ਤੁਹਾਡੀ ਮੰਜ਼ਿਲ</text>
 <text x="1240" y="440" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="700" letter-spacing="1.5" fill="#fff">YOUR DREAM • YOUR CAREER • YOUR FUTURE</text>
