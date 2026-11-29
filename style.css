@@ -1386,3 +1386,14 @@ img,video,iframe{max-width:100%}
 .chat-feedback-form>button{border:0;border-radius:9px;padding:10px;background:#1557a6;color:#fff;font-weight:700;cursor:pointer}
 .chat-feedback-form>button:disabled{opacity:.45;cursor:not-allowed}
 .chat-feedback-form small{font-size:11px;color:var(--muted,#65748b)}
+
+/* Member accounts and personal dashboard */
+.account-auth-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:14px}
+.account-auth-card{display:flex;flex-direction:column;gap:9px;padding:16px;border:1px solid var(--border,#dbe4ef);border-radius:14px;background:var(--panel-bg,#fff)}
+.account-auth-card h4{margin:0 0 4px}
+.account-auth-card input{width:100%;min-width:0}
+.account-profile-head{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.account-history-item{padding:12px 0;border-bottom:1px solid var(--border,#dbe4ef)}
+.account-history-item:last-child{border-bottom:0}
+.account-history-item p{margin:5px 0}
+@media(max-width:680px){.account-auth-grid{grid-template-columns:1fr}.account-profile-head{align-items:flex-start;flex-direction:column}}
