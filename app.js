@@ -153,7 +153,7 @@
     `;
     const heading = host.querySelector(".section-head");
     if (heading) heading.after(box); else host.prepend(box);
-    const protectedPanels = host.querySelectorAll(".warning, .admin-grid");
+    const protectedPanels = host.querySelectorAll(".warning, .admin-grid, #feedbackAdminPanel");
     protectedPanels.forEach(el => el.classList.add("hidden"));
     $("supabaseLoginForm").addEventListener("submit", async event => {
       event.preventDefault();
@@ -182,6 +182,7 @@
         updateAdminSession();
         await loadAutomaticJobs();
         await loadPrivateAnalytics();
+        await loadAdminFeedback();
         toast("Admin login successful.");
       } catch (error) {
         toast("Login failed: " + error.message);
@@ -194,7 +195,7 @@
   function updateAdminSession() {
     const info = $("adminSessionInfo");
     const form = $("supabaseLoginForm");
-    const protectedPanels = $("adminView")?.querySelectorAll(".warning, .admin-grid, #siteAnalyticsPanel") || [];
+    const protectedPanels = $("adminView")?.querySelectorAll(".warning, .admin-grid, #siteAnalyticsPanel, #feedbackAdminPanel") || [];
     protectedPanels.forEach(el => el.classList.toggle("hidden", !adminUser));
     if (form) form.classList.toggle("hidden", !!adminUser);
     if (info) {
@@ -246,7 +247,7 @@
     }
     await loadCloudJobs();
     updateAdminSession();
-    if (adminUser) { await loadAutomaticJobs(); await loadPrivateAnalytics(); }
+    if (adminUser) { await loadAutomaticJobs(); await loadPrivateAnalytics(); await loadAdminFeedback(); }
   }
 
   const KEYS = {
@@ -1214,6 +1215,74 @@
       });
   }
 
+
+  async function loadPublicFeedback() {
+    const summary = $("feedbackRatingSummary");
+    const list = $("publicFeedbackList");
+    if (!summary || !list) return;
+    try {
+      const rows = await supa("/rest/v1/site_feedback?select=rating,review,display_name,created_at&status=eq.published&order=created_at.desc&limit=60");
+      const items = Array.isArray(rows) ? rows : [];
+      if (!items.length) {
+        summary.textContent = "No public reviews yet — be the first to share your experience.";
+        list.innerHTML = "";
+        return;
+      }
+      const average = items.reduce((sum, item) => sum + Number(item.rating || 0), 0) / items.length;
+      summary.textContent = "⭐ " + average.toFixed(1) + " / 5 · " + items.length + " approved review(s)";
+      list.innerHTML = items.slice(0, 4).map(item =>
+        '<article class="feedback-review"><div class="feedback-review-stars" aria-label="' + Number(item.rating) + ' out of 5 stars">' + "★".repeat(Number(item.rating)) + "☆".repeat(5 - Number(item.rating)) + '</div><p>' + escapeHtml(item.review) + '</p><small>' + escapeHtml(item.display_name || "Visitor") + ' · ' + escapeHtml(displayDate(String(item.created_at || "").slice(0,10))) + '</small></article>'
+      ).join("");
+    } catch (error) {
+      summary.textContent = "Ratings are temporarily unavailable.";
+      console.warn("Public feedback could not load:", error);
+    }
+  }
+
+  async function loadAdminFeedback() {
+    if (!adminUser || !accessToken) return;
+    const host = $("adminFeedbackList");
+    const count = $("adminFeedbackCount");
+    if (!host) return;
+    host.textContent = "Loading visitor feedback…";
+    try {
+      const rows = await supa("/rest/v1/site_feedback?select=id,rating,review,display_name,language,status,created_at&order=created_at.desc&limit=150", {}, true);
+      const items = Array.isArray(rows) ? rows : [];
+      const pending = items.filter(item => item.status === "pending");
+      if (count) count.textContent = String(pending.length);
+      host.innerHTML = pending.length ? pending.map(item =>
+        '<article class="feedback-admin-card"><div class="feedback-admin-top"><strong>' + "★".repeat(Number(item.rating)) + "☆".repeat(5 - Number(item.rating)) + '</strong><small>' + escapeHtml(item.display_name || "Anonymous") + ' · ' + escapeHtml(item.language || "en") + ' · ' + escapeHtml(displayDate(String(item.created_at || "").slice(0,10))) + '</small></div><p>' + escapeHtml(item.review) + '</p><div class="pending-actions"><button type="button" class="approve" data-feedback-approve="' + escapeHtml(item.id) + '">Approve / Publish</button><button type="button" class="reject" data-feedback-reject="' + escapeHtml(item.id) + '">Reject</button></div></article>'
+      ).join("") : '<p class="tiny-empty">No feedback waiting for review.</p>';
+    } catch (error) {
+      host.textContent = "Could not load feedback: " + error.message;
+    }
+  }
+
+  async function moderateFeedback(id, status) {
+    if (!adminUser || !accessToken) return;
+    try {
+      await supa("/rest/v1/site_feedback?id=eq." + encodeURIComponent(id), {
+        method: "PATCH",
+        headers: { Prefer: "return=minimal" },
+        body: JSON.stringify({ status })
+      }, true);
+      await loadAdminFeedback();
+      if (status === "published") await loadPublicFeedback();
+      toast(status === "published" ? "Review approved and published." : "Feedback rejected.");
+    } catch (error) {
+      toast("Feedback update failed: " + error.message);
+    }
+  }
+
+  async function deleteFeedback(id) {
+    if (!adminUser || !accessToken) return;
+    try {
+      await supa("/rest/v1/site_feedback?id=eq." + encodeURIComponent(id), { method: "DELETE", headers: { Prefer: "return=minimal" } }, true);
+      await loadAdminFeedback();
+      toast("Feedback deleted.");
+    } catch (error) { toast("Delete failed: " + error.message); }
+  }
+
   async function changeStatus(id, status) {
     try {
       if (!adminUser || !accessToken) throw new Error("Admin sign-in required.");
@@ -1777,6 +1846,80 @@
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") closeApplyPortalModal();
   });
+
+
+  // Visitor rating and feedback assistant
+  const feedbackLauncher = $("feedbackLauncher");
+  const feedbackPanel = $("feedbackPanel");
+  const feedbackClose = $("feedbackClose");
+  const feedbackForm = $("visitorFeedbackForm");
+  const ratingInput = $("feedbackRating");
+  if (feedbackLauncher && feedbackPanel) {
+    feedbackLauncher.addEventListener("click", () => {
+      feedbackPanel.classList.toggle("hidden");
+      if (!feedbackPanel.classList.contains("hidden")) $("feedbackReview")?.focus();
+    });
+  }
+  if (feedbackClose && feedbackPanel) feedbackClose.addEventListener("click", () => feedbackPanel.classList.add("hidden"));
+  document.querySelectorAll("[data-feedback-rating]").forEach(button => {
+    button.addEventListener("click", () => {
+      const rating = Number(button.dataset.feedbackRating);
+      if (ratingInput) ratingInput.value = String(rating);
+      document.querySelectorAll("[data-feedback-rating]").forEach(star => {
+        const active = Number(star.dataset.feedbackRating) <= rating;
+        star.classList.toggle("selected", active);
+        star.setAttribute("aria-pressed", active && Number(star.dataset.feedbackRating) === rating ? "true" : "false");
+      });
+      $("feedbackRatingHint").textContent = rating + " out of 5 selected";
+    });
+  });
+  if (feedbackForm) feedbackForm.addEventListener("submit", async event => {
+    event.preventDefault();
+    const submit = feedbackForm.querySelector('button[type="submit"]');
+    const rating = Number(ratingInput?.value || 0);
+    const review = $("feedbackReview")?.value.trim() || "";
+    const displayName = $("feedbackName")?.value.trim() || "";
+    const trap = $("feedbackWebsite")?.value.trim() || "";
+    if (trap) return;
+    if (rating < 1 || rating > 5) { toast("Please select a star rating first."); return; }
+    if (review.length < 3) { toast("Please write a short review or suggestion."); return; }
+    submit.disabled = true;
+    submit.textContent = "Sending…";
+    try {
+      await supa("/rest/v1/site_feedback", {
+        method: "POST",
+        headers: { Prefer: "return=minimal" },
+        body: JSON.stringify({
+          rating,
+          review: review.slice(0,1200),
+          display_name: displayName.slice(0,60) || null,
+          language: ["pa","hi","en"].includes(language) ? language : "en",
+          status: "pending"
+        })
+      });
+      feedbackForm.reset();
+      if (ratingInput) ratingInput.value = "";
+      document.querySelectorAll("[data-feedback-rating]").forEach(star => { star.classList.remove("selected"); star.setAttribute("aria-pressed","false"); });
+      $("feedbackRatingHint").textContent = "Choose a rating";
+      $("feedbackThanks").textContent = "Thank you! Your feedback has been sent for review before it appears publicly.";
+      $("feedbackThanks").classList.remove("hidden");
+      await loadPublicFeedback();
+    } catch (error) {
+      toast("Feedback could not be sent: " + error.message);
+    } finally {
+      submit.disabled = false;
+      submit.textContent = "Send Feedback";
+    }
+  });
+  const adminFeedbackList = $("adminFeedbackList");
+  if (adminFeedbackList) adminFeedbackList.addEventListener("click", event => {
+    const approve = event.target.closest("[data-feedback-approve]");
+    const reject = event.target.closest("[data-feedback-reject]");
+    if (approve) moderateFeedback(approve.dataset.feedbackApprove, "published");
+    if (reject) moderateFeedback(reject.dataset.feedbackReject, "rejected");
+  });
+  loadPublicFeedback();
+  window.addEventListener("indojobalert-refresh-feedback", loadAdminFeedback);
 
   /* Start website */
 
