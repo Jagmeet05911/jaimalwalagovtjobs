@@ -1870,41 +1870,117 @@
   });
 
 
-  // Conversational help chat: FAQs plus a private admin inbox for unanswered questions.
+  // Multilingual help chat: translate visitor questions to Punjabi for the admin,
+  // then translate the admin's Punjabi reply back into the visitor's detected language.
   const feedbackLauncher=$("feedbackLauncher"), feedbackPanel=$("feedbackPanel"), feedbackClose=$("feedbackClose");
   const chatMessages=$("chatMessages"), chatForm=$("chatMessageForm");
+  const CHAT_PENDING_KEY="indojobalert_chat_pending_v1";
+  let activeChatInquiry=read(CHAT_PENDING_KEY,null);
+  let chatVisitorLanguage=(navigator.language||"en").split("-")[0].toLowerCase();
+  const CHAT_LANGS=new Set(["pa","hi","en","bn","gu","mr","ta","te","ur","fr","de","es","pt","ru","ar","zh","ja","ko","ne","or","as","ml","kn","it","id","th","vi","tr","fa","pl","nl","uk","sw","fil"]);
+  function normalizeChatLanguage(code){
+    const value=String(code||"en").toLowerCase().split("-")[0];
+    return CHAT_LANGS.has(value)?value:"en";
+  }
+  async function translateChatText(text,target,source="auto"){
+    const value=String(text||"").trim();
+    if(!value)return value;
+    const to=normalizeChatLanguage(target);
+    if(source!=="auto"&&normalizeChatLanguage(source)===to)return value;
+    if(source==="auto"&&to==="pa"&&/[\u0A00-\u0A7F]/.test(value))return value;
+    try{
+      const params=new URLSearchParams({client:"gtx",sl:source,tl:to,dt:"t",q:value});
+      const response=await fetch("https://translate.googleapis.com/translate_a/single?"+params.toString());
+      if(!response.ok)throw new Error("Translation service unavailable");
+      const data=await response.json();
+      const translated=Array.isArray(data?.[0])?data[0].map(part=>part?.[0]||"").join(""):"";
+      if(source==="auto"&&data?.[2])chatVisitorLanguage=normalizeChatLanguage(data[2]);
+      return translated||value;
+    }catch(error){
+      console.warn("Chat translation unavailable:",error);
+      return value;
+    }
+  }
   function addChatBubble(message,who){
     if(!chatMessages)return;
     const bubble=document.createElement("div"); bubble.className="chat-bubble "+who; bubble.textContent=message;
     chatMessages.appendChild(bubble); chatMessages.scrollTop=chatMessages.scrollHeight;
   }
-  function answerChatQuestion(raw){
-    const q=String(raw||"").toLowerCase();
-    if(/apply|ਅਪਲਾਈ|ਅਰਜ਼ੀ|ਫਾਰਮ ਕਿਵੇਂ|form fill|ਫਾਰਮ ਭਰ|registration|ਰਜਿਸਟ/.test(q)) return "ਫਾਰਮ ਭਰਨ ਲਈ Government Jobs ਜਾਂ Private Jobs ਖੋਲ੍ਹੋ, ਆਪਣੀ ਪੋਸਟ ਚੁਣੋ, Official Notification ਪੜ੍ਹੋ ਅਤੇ Apply Online ਦਬਾਓ। ਅਰਜ਼ੀ ਅਸਲ ਭਰਤੀ ਵਾਲੀ ਵੈੱਬਸਾਈਟ ’ਤੇ ਹੀ ਜਮ੍ਹਾਂ ਹੁੰਦੀ ਹੈ। OTP/ਪਾਸਵਰਡ ਸਿਰਫ਼ ਉਸ official portal ’ਤੇ ਭਰੋ।";
-    if(/eligib|ਯੋਗਤਾ|qualification|ਕਿੰਨੀ ਪੜ੍ਹਾਈ|10th|12th|graduate|ਉਮਰ|age limit/.test(q)) return "ਹਰ ਨੌਕਰੀ ਦੀ ਯੋਗਤਾ, ਉਮਰ ਸੀਮਾ ਅਤੇ ਛੋਟ ਵੱਖਰੀ ਹੋ ਸਕਦੀ ਹੈ। Job card ਖੋਲ੍ਹ ਕੇ Official Notification ਵਿੱਚ Qualification, Age Limit ਅਤੇ Category-wise relaxation ਚੈੱਕ ਕਰੋ।";
-    if(/admit|ਐਡਮਿਟ|roll.?number|hall ticket/.test(q)) return "ਉੱਪਰ Admit Cards ਵਾਲਾ ਭਾਗ ਖੋਲ੍ਹੋ। ਆਪਣੀ ਭਰਤੀ ਲੱਭੋ ਅਤੇ official link ਤੋਂ admit card ਚੈੱਕ ਕਰੋ।";
-    if(/result|ਨਤੀਜਾ|merit|ਮੈਰਿਟ|selection list/.test(q)) return "Results ਵਾਲਾ ਭਾਗ ਖੋਲ੍ਹੋ। Final result ਅਤੇ merit list ਲਈ recruiting authority ਦੀ official website ਹੀ ਮੰਨੋ।";
-    if(/private|ਪ੍ਰਾਈਵੇਟ|company job|ਕੰਪਨੀ/.test(q)) return "Private Jobs ਭਾਗ ਵਿੱਚ location, qualification ਜਾਂ company ਦੇ ਨਾਮ ਨਾਲ ਖੋਜੋ। Apply ਤੋਂ ਪਹਿਲਾਂ employer ਦੀ official website verify ਕਰੋ। ਨੌਕਰੀ ਲਈ ਕਿਸੇ ਨੂੰ ਪੈਸੇ ਨਾ ਦਿਓ।";
-    if(/search|ਲੱਭ|ਕਿੱਥੇ.*job|ਨੌਕਰੀ.*ਕਿਵੇਂ|job.*find/.test(q)) return "Government Jobs ਜਾਂ Private Jobs ਖੋਲ੍ਹੋ। Search bar ਵਿੱਚ post, department, qualification ਜਾਂ state ਲਿਖੋ। Job card ਦੇ ਸਿਰਲੇਖ ’ਤੇ ਟੈਪ ਕਰਕੇ ਪੂਰੀ ਜਾਣਕਾਰੀ ਖੋਲ੍ਹੋ।";
-    if(/website|site|error|problem|ਸਮੱਸਿਆ|ਨਹੀਂ ਖੁੱਲ|ਨਹੀਂ ਚੱਲ|ਬੱਗ|bug/.test(q)) return "ਦੱਸੋ ਕਿਹੜਾ ਪੇਜ ਜਾਂ ਬਟਨ ਨਹੀਂ ਚੱਲ ਰਿਹਾ ਅਤੇ ਕੀ ਸੁਨੇਹਾ ਆ ਰਿਹਾ ਹੈ। ਮੈਂ ਆਮ ਹੱਲ ਦੱਸਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰਾਂਗਾ; ਨਾ ਹੱਲ ਹੋਇਆ ਤਾਂ Admin Inbox ਵਿੱਚ ਭੇਜਾਂਗਾ।";
-    if(/last date|deadline|ਆਖਰੀ ਤਾਰੀਖ|ਅੰਤਿਮ ਮਿਤੀ/.test(q)) return "Job details ਵਿੱਚ Last Date ਵੇਖੋ ਅਤੇ official notification ਨਾਲ ਮਿਲਾਓ। ਮਿਤੀ ਬਦਲ ਸਕਦੀ ਹੈ, ਇਸ ਲਈ ਤਾਜ਼ਾ official notice ਜ਼ਰੂਰ ਚੈੱਕ ਕਰੋ।";
-    return "";
+  function getChatVisitorToken(){
+    if(activeChatInquiry?.token)return activeChatInquiry.token;
+    const token=(typeof crypto!=="undefined"&&crypto.randomUUID)?crypto.randomUUID():String(Date.now())+"-"+Math.random().toString(36).slice(2)+"-"+Math.random().toString(36).slice(2);
+    return token;
   }
-  if(feedbackLauncher&&feedbackPanel)feedbackLauncher.addEventListener("click",()=>{feedbackPanel.classList.toggle("hidden");if(!feedbackPanel.classList.contains("hidden"))$("chatMessageInput")?.focus();});
+  async function answerChatQuestion(raw){
+    const punjabi=await translateChatText(raw,"pa","auto");
+    const q=String(punjabi||raw||"").toLowerCase();
+    let answer="";
+    if(/apply|ਅਪਲਾਈ|ਅਰਜ਼ੀ|ਫਾਰਮ ਕਿਵੇਂ|form fill|ਫਾਰਮ ਭਰ|registration|ਰਜਿਸਟ/.test(q)) answer="ਫਾਰਮ ਭਰਨ ਲਈ Government Jobs ਜਾਂ Private Jobs ਖੋਲ੍ਹੋ, ਆਪਣੀ ਪੋਸਟ ਚੁਣੋ, Official Notification ਪੜ੍ਹੋ ਅਤੇ Apply Online ਦਬਾਓ। ਅਰਜ਼ੀ ਅਸਲ ਭਰਤੀ ਵਾਲੀ ਵੈੱਬਸਾਈਟ ’ਤੇ ਹੀ ਜਮ੍ਹਾਂ ਹੁੰਦੀ ਹੈ। OTP/ਪਾਸਵਰਡ ਸਿਰਫ਼ ਉਸ official portal ’ਤੇ ਭਰੋ।";
+    else if(/eligib|ਯੋਗਤਾ|qualification|ਕਿੰਨੀ ਪੜ੍ਹਾਈ|10th|12th|graduate|ਉਮਰ|age limit/.test(q)) answer="ਹਰ ਨੌਕਰੀ ਦੀ ਯੋਗਤਾ, ਉਮਰ ਸੀਮਾ ਅਤੇ ਛੋਟ ਵੱਖਰੀ ਹੋ ਸਕਦੀ ਹੈ। Job card ਖੋਲ੍ਹ ਕੇ Official Notification ਵਿੱਚ Qualification, Age Limit ਅਤੇ Category-wise relaxation ਚੈੱਕ ਕਰੋ।";
+    else if(/admit|ਐਡਮਿਟ|roll.?number|hall ticket/.test(q)) answer="ਉੱਪਰ Admit Cards ਵਾਲਾ ਭਾਗ ਖੋਲ੍ਹੋ। ਆਪਣੀ ਭਰਤੀ ਲੱਭੋ ਅਤੇ official link ਤੋਂ admit card ਚੈੱਕ ਕਰੋ।";
+    else if(/result|ਨਤੀਜਾ|merit|ਮੈਰਿਟ|selection list/.test(q)) answer="Results ਵਾਲਾ ਭਾਗ ਖੋਲ੍ਹੋ। Final result ਅਤੇ merit list ਲਈ recruiting authority ਦੀ official website ਹੀ ਮੰਨੋ।";
+    else if(/private|ਪ੍ਰਾਈਵੇਟ|company job|ਕੰਪਨੀ/.test(q)) answer="Private Jobs ਭਾਗ ਵਿੱਚ location, qualification ਜਾਂ company ਦੇ ਨਾਮ ਨਾਲ ਖੋਜੋ। Apply ਤੋਂ ਪਹਿਲਾਂ employer ਦੀ official website verify ਕਰੋ। ਨੌਕਰੀ ਲਈ ਕਿਸੇ ਨੂੰ ਪੈਸੇ ਨਾ ਦਿਓ।";
+    else if(/search|ਲੱਭ|ਕਿੱਥੇ.*job|ਨੌਕਰੀ.*ਕਿਵੇਂ|job.*find/.test(q)) answer="Government Jobs ਜਾਂ Private Jobs ਖੋਲ੍ਹੋ। Search bar ਵਿੱਚ post, department, qualification ਜਾਂ state ਲਿਖੋ। Job card ਦੇ ਸਿਰਲੇਖ ’ਤੇ ਟੈਪ ਕਰਕੇ ਪੂਰੀ ਜਾਣਕਾਰੀ ਖੋਲ੍ਹੋ।";
+    else if(/website|site|error|problem|ਸਮੱਸਿਆ|ਨਹੀਂ ਖੁੱਲ|ਨہیں چل|ਨہیں ਚੱਲ|ਬੱਗ|bug/.test(q)) answer="ਦੱਸੋ ਕਿਹੜਾ ਪੇਜ ਜਾਂ ਬਟਨ ਨਹੀਂ ਚੱਲ ਰਿਹਾ ਅਤੇ ਕੀ ਸੁਨੇਹਾ ਆ ਰਿਹਾ ਹੈ। ਮੈਂ ਆਮ ਹੱਲ ਦੱਸਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰਾਂਗਾ; ਨਾ ਹੱਲ ਹੋਇਆ ਤਾਂ Admin Inbox ਵਿੱਚ ਭੇਜਾਂਗਾ।";
+    else if(/last date|deadline|ਆਖਰੀ ਤਾਰੀਖ|ਅੰਤਿਮ ਮਿਤੀ/.test(q)) answer="Job details ਵਿੱਚ Last Date ਵੇਖੋ ਅਤੇ official notification ਨਾਲ ਮਿਲਾਓ। ਮਿਤੀ ਬਦਲ ਸਕਦੀ ਹੈ, ਇਸ ਲਈ ਤਾਜ਼ਾ official notice ਜ਼ਰੂਰ ਚੈੱਕ ਕਰੋ।";
+    return {answer,translatedQuestion:punjabi};
+  }
+  async function checkChatAdminReply(){
+    if(!activeChatInquiry?.id||!activeChatInquiry?.token||activeChatInquiry.replied)return;
+    try{
+      const rows=await supa("/rest/v1/support_inquiries?select=id,status,admin_reply,replied_at&id=eq."+encodeURIComponent(activeChatInquiry.id)+"&limit=1",{headers:{"x-visitor-token":activeChatInquiry.token}});
+      const row=Array.isArray(rows)?rows[0]:null;
+      if(row?.admin_reply&&row.status==="answered"){
+        const visitorReply=await translateChatText(row.admin_reply,activeChatInquiry.language||chatVisitorLanguage,"pa");
+        addChatBubble(visitorReply,"bot");
+        activeChatInquiry.replied=true;write(CHAT_PENDING_KEY,activeChatInquiry);
+      }
+    }catch(error){console.warn("Could not check translated admin reply:",error);}
+  }
+  if(feedbackLauncher&&feedbackPanel)feedbackLauncher.addEventListener("click",async()=>{
+    feedbackPanel.classList.toggle("hidden");
+    if(!feedbackPanel.classList.contains("hidden")){
+      $("chatMessageInput")?.focus();
+      await checkChatAdminReply();
+    }
+  });
   if(feedbackClose&&feedbackPanel)feedbackClose.addEventListener("click",()=>feedbackPanel.classList.add("hidden"));
-  document.querySelectorAll("[data-chat-quick]").forEach(button=>button.addEventListener("click",()=>{const text=button.dataset.chatQuick||"";addChatBubble(text,"visitor");addChatBubble(answerChatQuestion(text)||"ਮਾਫ਼ ਕਰਨਾ, ਇਸ ਸਵਾਲ ਦਾ ਪੱਕਾ ਜਵਾਬ ਮੇਰੇ ਕੋਲ ਨਹੀਂ। ਆਪਣਾ ਸਵਾਲ ਲਿਖੋ, ਮੈਂ Admin Inbox ਵਿੱਚ ਭੇਜ ਦਿਆਂਗਾ।","bot");}));
+  document.querySelectorAll("[data-chat-quick]").forEach(button=>button.addEventListener("click",async()=>{
+    const text=button.dataset.chatQuick||"";addChatBubble(text,"visitor");
+    const result=await answerChatQuestion(text);
+    const answer=result.answer||"ਮਾਫ਼ ਕਰਨਾ, ਇਸ ਸਵਾਲ ਦਾ ਪੱਕਾ ਜਵਾਬ ਮੇਰੇ ਕੋਲ ਨਹੀਂ। ਆਪਣਾ ਸਵਾਲ ਲਿਖੋ, ਮੈਂ Admin Inbox ਵਿੱਚ ਭੇਜ ਦਿਆਂਗਾ।";
+    addChatBubble(await translateChatText(answer,chatVisitorLanguage,"pa"),"bot");
+  }));
   if(chatForm)chatForm.addEventListener("submit",async event=>{
-    event.preventDefault();const input=$("chatMessageInput"),question=input?.value.trim()||"",name=$("chatVisitorName")?.value.trim()||"";
-    if(question.length<3)return;addChatBubble(question,"visitor");input.value="";
-    const answer=answerChatQuestion(question);if(answer){addChatBubble(answer,"bot");return;}
-    addChatBubble("ਇਸ ਸਵਾਲ ਦਾ ਪੱਕਾ ਜਵਾਬ ਮੇਰੇ ਕੋਲ ਨਹੀਂ ਹੈ। ਮੈਂ ਇਸਨੂੰ ਸਾਈਟ ਦੇ Admin ਕੋਲ ਭੇਜ ਰਿਹਾ ਹਾਂ ਤਾਂ ਜੋ ਉਹ ਆਨਲਾਈਨ ਹੋ ਕੇ ਵੇਖ ਸਕਣ।","bot");
+    event.preventDefault();
+    const input=$("chatMessageInput"),question=input?.value.trim()||"",name=$("chatVisitorName")?.value.trim()||"";
+    if(question.length<3)return;
+    addChatBubble(question,"visitor");input.value="";
     const submit=chatForm.querySelector('button[type="submit"]');if(submit)submit.disabled=true;
     try{
-      await supa("/rest/v1/support_inquiries",{method:"POST",headers:{Prefer:"return=minimal"},body:JSON.stringify({question:question.slice(0,1500),visitor_name:name.slice(0,60)||null,language:["pa","hi","en"].includes(language)?language:"en",status:"pending"})});
-      addChatBubble("ਤੁਹਾਡਾ ਸਵਾਲ Admin Inbox ਵਿੱਚ ਪਹੁੰਚ ਗਿਆ ਹੈ। ਜਵਾਬ ਲਈ ਬਾਅਦ ਵਿੱਚ ਸਾਈਟ ਦੁਬਾਰਾ ਚੈੱਕ ਕਰ ਲੈਣਾ।","bot");
-    }catch(error){addChatBubble("ਮਾਫ਼ ਕਰਨਾ, ਹੁਣੇ ਸਵਾਲ ਭੇਜਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ। ਕੁਝ ਸਮੇਂ ਬਾਅਦ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।","bot");console.warn("Support inquiry submission failed:",error);}
-    finally{if(submit)submit.disabled=false;}
+      const result=await answerChatQuestion(question);
+      if(result.answer){
+        addChatBubble(await translateChatText(result.answer,chatVisitorLanguage,"pa"),"bot");
+        return;
+      }
+      const token=getChatVisitorToken();
+      const inboxQuestion="ਪੰਜਾਬੀ ਅਨੁਵਾਦ (Admin ਲਈ):\n"+(result.translatedQuestion||question)+"\n\nਮੂਲ ਸਵਾਲ ("+chatVisitorLanguage+"): "+question;
+      const rows=await supa("/rest/v1/support_inquiries?select=id",{method:"POST",headers:{Prefer:"return=representation"},body:JSON.stringify({
+        question:inboxQuestion.slice(0,1500),visitor_name:name.slice(0,60)||null,
+        language:chatVisitorLanguage,status:"pending",visitor_token:token
+      })});
+      const savedRow=Array.isArray(rows)?rows[0]:null;
+      if(savedRow?.id){
+        activeChatInquiry={id:savedRow.id,token,language:chatVisitorLanguage,replied:false};
+        write(CHAT_PENDING_KEY,activeChatInquiry);
+      }
+      addChatBubble(await translateChatText("ਇਹ ਸਵਾਲ Admin ਕੋਲ ਭੇਜ ਦਿੱਤਾ ਹੈ। ਤੁਹਾਨੂੰ ਜਵਾਬ ਇਸੇ ਚੈਟ ਵਿੱਚ ਤੁਹਾਡੀ ਭਾਸ਼ਾ ਵਿੱਚ ਮਿਲੇਗਾ।",chatVisitorLanguage,"pa"),"bot");
+    }catch(error){
+      addChatBubble(await translateChatText("ਮਾਫ਼ ਕਰਨਾ, ਹੁਣੇ ਸਵਾਲ ਭੇਜਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ। ਕੁਝ ਸਮੇਂ ਬਾਅਦ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",chatVisitorLanguage,"pa"),"bot");
+      console.warn("Support inquiry submission failed:",error);
+    }finally{if(submit)submit.disabled=false;}
   });
+  window.setInterval(checkChatAdminReply,12000);
   // Rating and review submission inside the help-chat panel.
   let selectedChatRating = 0;
   const openChatFeedback = $("openChatFeedback"), chatFeedbackForm = $("chatFeedbackForm");
