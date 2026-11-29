@@ -37,11 +37,23 @@
       copy.type = "button";
       copy.className = "tab";
       copy.innerHTML = original.innerHTML;
+      copy.dataset.view = original.dataset.view || "";
       copy.setAttribute("aria-label", original.textContent.trim());
       copy.addEventListener("click", () => {
+        const viewId = original.dataset.view;
+        // Route through the original navigation handler, then explicitly scroll.
         original.click();
-        const destination = document.getElementById(original.dataset.view);
-        if (destination) destination.scrollIntoView({ behavior: "smooth", block: "start" });
+        window.setTimeout(() => {
+          if (viewId === "homeView") {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          } else {
+            const destination = document.getElementById(viewId);
+            if (destination) destination.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+          document.querySelectorAll("#bottomNav .tab").forEach(tab => {
+            tab.classList.toggle("active", tab.dataset.view === viewId);
+          });
+        }, 80);
       });
       nav.appendChild(copy);
     });
