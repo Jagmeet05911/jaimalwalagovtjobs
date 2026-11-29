@@ -285,7 +285,7 @@
       const historyNode=$("accountJobHistory"),historyEmpty=$("accountHistoryEmpty");
       if(historyNode)historyNode.innerHTML=(Array.isArray(history)?history:[]).map(row=>'<div class="account-history-item"><strong>'+escapeHtml(row.activity_type==="view"?"Viewed job":row.activity_type==="apply"?"Apply link opened":"Search")+'</strong><p>'+escapeHtml(row.details||row.job_id||"")+'</p><small>'+escapeHtml(new Date(row.created_at).toLocaleString())+'</small></div>').join("");
       if(historyEmpty)historyEmpty.classList.toggle("hidden",!!(history&&history.length));
-      const chat=await memberSupa("/rest/v1/support_inquiries?select=id,question,status,admin_reply,created_at,replied_at&user_id=eq."+encodeURIComponent(memberUser.id)+"&order=created_at.desc&limit=30");
+      const chat=await memberSupa("/rest/v1/support_inquiries?select=id,question,status,admin_reply,language,created_at,replied_at&user_id=eq."+encodeURIComponent(memberUser.id)+"&order=created_at.desc&limit=30");
       const chatNode=$("accountChatHistory"),chatEmpty=$("accountChatEmpty");
       const chatCards=await Promise.all((Array.isArray(chat)?chat:[]).map(async row=>{
         const visitorLang=normalizeChatLanguage(row.language||"en");
@@ -345,7 +345,7 @@
           const fresh=await refreshed.json();
           if(refreshed.ok&&fresh.access_token){memberToken=fresh.access_token;session.access_token=fresh.access_token;session.refresh_token=fresh.refresh_token;localStorage.setItem(MEMBER_SESSION_KEY,JSON.stringify(session));response=await fetch(SUPABASE_URL+"/auth/v1/user",{headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+memberToken}});user=await response.json();}
         }
-        if(response.ok&&user?.id){memberUser=user;await loadMemberDashboard();}
+        if(response.ok&&user?.id){memberUser=user;await ensureMemberProfile();await loadMemberDashboard();}
         else{memberToken="";localStorage.removeItem(MEMBER_SESSION_KEY);}
       }
     }catch(_){memberToken="";memberUser=null;localStorage.removeItem(MEMBER_SESSION_KEY);}
@@ -2069,7 +2069,9 @@
     if(!activeChatInquiry?.id||!activeChatInquiry?.token||activeChatInquiry.replied)return;
     try{
       const ownerFilter=activeChatInquiry.user_id?"&user_id=eq."+encodeURIComponent(activeChatInquiry.user_id):"";
-      const rows=await supa("/rest/v1/support_inquiries?select=id,status,admin_reply,replied_at&id=eq."+encodeURIComponent(activeChatInquiry.id)+ownerFilter+"&limit=1",{headers:{"x-visitor-token":activeChatInquiry.token||""}});
+      const replyPath="/rest/v1/support_inquiries?select=id,status,admin_reply,replied_at&id=eq."+encodeURIComponent(activeChatInquiry.id)+ownerFilter+"&limit=1";
+      const replyOptions={headers:{"x-visitor-token":activeChatInquiry.token||""}};
+      const rows=activeChatInquiry.user_id&&memberUser?await memberSupa(replyPath,replyOptions):await supa(replyPath,replyOptions);
       const row=Array.isArray(rows)?rows[0]:null;
       if(row?.admin_reply&&row.status==="answered"){
         const visitorReply=await translateChatText(row.admin_reply,activeChatInquiry.language||chatVisitorLanguage,"pa");
