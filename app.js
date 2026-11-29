@@ -183,6 +183,7 @@
         await loadAutomaticJobs();
         await loadPrivateAnalytics();
         await loadAdminFeedback();
+        await loadSupportInbox();
         toast("Admin login successful.");
       } catch (error) {
         toast("Login failed: " + error.message);
@@ -195,7 +196,7 @@
   function updateAdminSession() {
     const info = $("adminSessionInfo");
     const form = $("supabaseLoginForm");
-    const protectedPanels = $("adminView")?.querySelectorAll(".warning, .admin-grid, #siteAnalyticsPanel, #feedbackAdminPanel") || [];
+    const protectedPanels = $("adminView")?.querySelectorAll(".warning, .admin-grid, #siteAnalyticsPanel, #feedbackAdminPanel, #supportInboxPanel") || [];
     protectedPanels.forEach(el => el.classList.toggle("hidden", !adminUser));
     if (form) form.classList.toggle("hidden", !!adminUser);
     if (info) {
@@ -247,7 +248,7 @@
     }
     await loadCloudJobs();
     updateAdminSession();
-    if (adminUser) { await loadAutomaticJobs(); await loadPrivateAnalytics(); await loadAdminFeedback(); }
+    if (adminUser) { await loadAutomaticJobs(); await loadPrivateAnalytics(); await loadAdminFeedback(); await loadSupportInbox(); }
   }
 
   const KEYS = {
@@ -1258,6 +1259,27 @@
     }
   }
 
+  async function loadSupportInbox() {
+    if (!adminUser || !accessToken) return;
+    const host = $("supportInboxList"), count = $("supportInboxCount");
+    if (!host) return;
+    host.textContent = "Loading visitor questions…";
+    try {
+      const rows = await supa("/rest/v1/support_inquiries?select=id,question,visitor_name,language,status,created_at&order=created_at.desc&limit=150", {}, true);
+      const items = Array.isArray(rows) ? rows : [], pending = items.filter(item => item.status === "pending");
+      if (count) count.textContent = String(pending.length);
+      host.innerHTML = pending.length ? pending.map(item =>
+        '<article class="support-inquiry-card" data-support-card="' + escapeHtml(item.id) + '"><div class="feedback-admin-top"><strong>' + escapeHtml(item.visitor_name || "Visitor") + '</strong><small>' + escapeHtml(item.language || "en") + ' · ' + escapeHtml(displayDate(String(item.created_at || "").slice(0,10))) + '</small></div><p>' + escapeHtml(item.question) + '</p><textarea class="support-reply-input" rows="2" maxlength="2000" placeholder="Admin reply / note (optional)"></textarea><div class="pending-actions"><button type="button" class="approve" data-support-answer="' + escapeHtml(item.id) + '">Save Reply & Close</button><button type="button" class="reject" data-support-close="' + escapeHtml(item.id) + '">Close</button></div></article>'
+      ).join("") : '<p class="tiny-empty">No unanswered visitor questions.</p>';
+    } catch (error) { host.textContent = "Could not load questions: " + error.message; }
+  }
+  async function closeSupportInquiry(id, reply) {
+    if (!adminUser || !accessToken) return;
+    try {
+      await supa("/rest/v1/support_inquiries?id=eq." + encodeURIComponent(id), { method:"PATCH", headers:{Prefer:"return=minimal"}, body:JSON.stringify({status:"answered",admin_reply:reply||null,replied_at:new Date().toISOString()}) }, true);
+      await loadSupportInbox(); toast(reply ? "Reply saved and question closed." : "Question closed.");
+    } catch (error) { toast("Could not update question: " + error.message); }
+  }
   async function moderateFeedback(id, status) {
     if (!adminUser || !accessToken) return;
     try {
@@ -1848,78 +1870,51 @@
   });
 
 
-  // Visitor rating and feedback assistant
-  const feedbackLauncher = $("feedbackLauncher");
-  const feedbackPanel = $("feedbackPanel");
-  const feedbackClose = $("feedbackClose");
-  const feedbackForm = $("visitorFeedbackForm");
-  const ratingInput = $("feedbackRating");
-  if (feedbackLauncher && feedbackPanel) {
-    feedbackLauncher.addEventListener("click", () => {
-      feedbackPanel.classList.toggle("hidden");
-      if (!feedbackPanel.classList.contains("hidden")) $("feedbackReview")?.focus();
-    });
+  // Conversational help chat: FAQs plus a private admin inbox for unanswered questions.
+  const feedbackLauncher=$("feedbackLauncher"), feedbackPanel=$("feedbackPanel"), feedbackClose=$("feedbackClose");
+  const chatMessages=$("chatMessages"), chatForm=$("chatMessageForm");
+  function addChatBubble(message,who){
+    if(!chatMessages)return;
+    const bubble=document.createElement("div"); bubble.className="chat-bubble "+who; bubble.textContent=message;
+    chatMessages.appendChild(bubble); chatMessages.scrollTop=chatMessages.scrollHeight;
   }
-  if (feedbackClose && feedbackPanel) feedbackClose.addEventListener("click", () => feedbackPanel.classList.add("hidden"));
-  document.querySelectorAll("[data-feedback-rating]").forEach(button => {
-    button.addEventListener("click", () => {
-      const rating = Number(button.dataset.feedbackRating);
-      if (ratingInput) ratingInput.value = String(rating);
-      document.querySelectorAll("[data-feedback-rating]").forEach(star => {
-        const active = Number(star.dataset.feedbackRating) <= rating;
-        star.classList.toggle("selected", active);
-        star.setAttribute("aria-pressed", active && Number(star.dataset.feedbackRating) === rating ? "true" : "false");
-      });
-      $("feedbackRatingHint").textContent = rating + " out of 5 selected";
-    });
+  function answerChatQuestion(raw){
+    const q=String(raw||"").toLowerCase();
+    if(/apply|ਅਪਲਾਈ|ਅਰਜ਼ੀ|ਫਾਰਮ ਕਿਵੇਂ|form fill|ਫਾਰਮ ਭਰ|registration|ਰਜਿਸਟ/.test(q)) return "ਫਾਰਮ ਭਰਨ ਲਈ Government Jobs ਜਾਂ Private Jobs ਖੋਲ੍ਹੋ, ਆਪਣੀ ਪੋਸਟ ਚੁਣੋ, Official Notification ਪੜ੍ਹੋ ਅਤੇ Apply Online ਦਬਾਓ। ਅਰਜ਼ੀ ਅਸਲ ਭਰਤੀ ਵਾਲੀ ਵੈੱਬਸਾਈਟ ’ਤੇ ਹੀ ਜਮ੍ਹਾਂ ਹੁੰਦੀ ਹੈ। OTP/ਪਾਸਵਰਡ ਸਿਰਫ਼ ਉਸ official portal ’ਤੇ ਭਰੋ।";
+    if(/eligib|ਯੋਗਤਾ|qualification|ਕਿੰਨੀ ਪੜ੍ਹਾਈ|10th|12th|graduate|ਉਮਰ|age limit/.test(q)) return "ਹਰ ਨੌਕਰੀ ਦੀ ਯੋਗਤਾ, ਉਮਰ ਸੀਮਾ ਅਤੇ ਛੋਟ ਵੱਖਰੀ ਹੋ ਸਕਦੀ ਹੈ। Job card ਖੋਲ੍ਹ ਕੇ Official Notification ਵਿੱਚ Qualification, Age Limit ਅਤੇ Category-wise relaxation ਚੈੱਕ ਕਰੋ।";
+    if(/admit|ਐਡਮਿਟ|roll.?number|hall ticket/.test(q)) return "ਉੱਪਰ Admit Cards ਵਾਲਾ ਭਾਗ ਖੋਲ੍ਹੋ। ਆਪਣੀ ਭਰਤੀ ਲੱਭੋ ਅਤੇ official link ਤੋਂ admit card ਚੈੱਕ ਕਰੋ।";
+    if(/result|ਨਤੀਜਾ|merit|ਮੈਰਿਟ|selection list/.test(q)) return "Results ਵਾਲਾ ਭਾਗ ਖੋਲ੍ਹੋ। Final result ਅਤੇ merit list ਲਈ recruiting authority ਦੀ official website ਹੀ ਮੰਨੋ।";
+    if(/private|ਪ੍ਰਾਈਵੇਟ|company job|ਕੰਪਨੀ/.test(q)) return "Private Jobs ਭਾਗ ਵਿੱਚ location, qualification ਜਾਂ company ਦੇ ਨਾਮ ਨਾਲ ਖੋਜੋ। Apply ਤੋਂ ਪਹਿਲਾਂ employer ਦੀ official website verify ਕਰੋ। ਨੌਕਰੀ ਲਈ ਕਿਸੇ ਨੂੰ ਪੈਸੇ ਨਾ ਦਿਓ।";
+    if(/search|ਲੱਭ|ਕਿੱਥੇ.*job|ਨੌਕਰੀ.*ਕਿਵੇਂ|job.*find/.test(q)) return "Government Jobs ਜਾਂ Private Jobs ਖੋਲ੍ਹੋ। Search bar ਵਿੱਚ post, department, qualification ਜਾਂ state ਲਿਖੋ। Job card ਦੇ ਸਿਰਲੇਖ ’ਤੇ ਟੈਪ ਕਰਕੇ ਪੂਰੀ ਜਾਣਕਾਰੀ ਖੋਲ੍ਹੋ।";
+    if(/website|site|error|problem|ਸਮੱਸਿਆ|ਨਹੀਂ ਖੁੱਲ|ਨਹੀਂ ਚੱਲ|ਬੱਗ|bug/.test(q)) return "ਦੱਸੋ ਕਿਹੜਾ ਪੇਜ ਜਾਂ ਬਟਨ ਨਹੀਂ ਚੱਲ ਰਿਹਾ ਅਤੇ ਕੀ ਸੁਨੇਹਾ ਆ ਰਿਹਾ ਹੈ। ਮੈਂ ਆਮ ਹੱਲ ਦੱਸਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰਾਂਗਾ; ਨਾ ਹੱਲ ਹੋਇਆ ਤਾਂ Admin Inbox ਵਿੱਚ ਭੇਜਾਂਗਾ।";
+    if(/last date|deadline|ਆਖਰੀ ਤਾਰੀਖ|ਅੰਤਿਮ ਮਿਤੀ/.test(q)) return "Job details ਵਿੱਚ Last Date ਵੇਖੋ ਅਤੇ official notification ਨਾਲ ਮਿਲਾਓ। ਮਿਤੀ ਬਦਲ ਸਕਦੀ ਹੈ, ਇਸ ਲਈ ਤਾਜ਼ਾ official notice ਜ਼ਰੂਰ ਚੈੱਕ ਕਰੋ।";
+    return "";
+  }
+  if(feedbackLauncher&&feedbackPanel)feedbackLauncher.addEventListener("click",()=>{feedbackPanel.classList.toggle("hidden");if(!feedbackPanel.classList.contains("hidden"))$("chatMessageInput")?.focus();});
+  if(feedbackClose&&feedbackPanel)feedbackClose.addEventListener("click",()=>feedbackPanel.classList.add("hidden"));
+  document.querySelectorAll("[data-chat-quick]").forEach(button=>button.addEventListener("click",()=>{const text=button.dataset.chatQuick||"";addChatBubble(text,"visitor");addChatBubble(answerChatQuestion(text)||"ਮਾਫ਼ ਕਰਨਾ, ਇਸ ਸਵਾਲ ਦਾ ਪੱਕਾ ਜਵਾਬ ਮੇਰੇ ਕੋਲ ਨਹੀਂ। ਆਪਣਾ ਸਵਾਲ ਲਿਖੋ, ਮੈਂ Admin Inbox ਵਿੱਚ ਭੇਜ ਦਿਆਂਗਾ।","bot");}));
+  if(chatForm)chatForm.addEventListener("submit",async event=>{
+    event.preventDefault();const input=$("chatMessageInput"),question=input?.value.trim()||"",name=$("chatVisitorName")?.value.trim()||"";
+    if(question.length<3)return;addChatBubble(question,"visitor");input.value="";
+    const answer=answerChatQuestion(question);if(answer){addChatBubble(answer,"bot");return;}
+    addChatBubble("ਇਸ ਸਵਾਲ ਦਾ ਪੱਕਾ ਜਵਾਬ ਮੇਰੇ ਕੋਲ ਨਹੀਂ ਹੈ। ਮੈਂ ਇਸਨੂੰ ਸਾਈਟ ਦੇ Admin ਕੋਲ ਭੇਜ ਰਿਹਾ ਹਾਂ ਤਾਂ ਜੋ ਉਹ ਆਨਲਾਈਨ ਹੋ ਕੇ ਵੇਖ ਸਕਣ।","bot");
+    const submit=chatForm.querySelector('button[type="submit"]');if(submit)submit.disabled=true;
+    try{
+      await supa("/rest/v1/support_inquiries",{method:"POST",headers:{Prefer:"return=minimal"},body:JSON.stringify({question:question.slice(0,1500),visitor_name:name.slice(0,60)||null,language:["pa","hi","en"].includes(language)?language:"en",status:"pending"})});
+      addChatBubble("ਤੁਹਾਡਾ ਸਵਾਲ Admin Inbox ਵਿੱਚ ਪਹੁੰਚ ਗਿਆ ਹੈ। ਜਵਾਬ ਲਈ ਬਾਅਦ ਵਿੱਚ ਸਾਈਟ ਦੁਬਾਰਾ ਚੈੱਕ ਕਰ ਲੈਣਾ।","bot");
+    }catch(error){addChatBubble("ਮਾਫ਼ ਕਰਨਾ, ਹੁਣੇ ਸਵਾਲ ਭੇਜਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ। ਕੁਝ ਸਮੇਂ ਬਾਅਦ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।","bot");console.warn("Support inquiry submission failed:",error);}
+    finally{if(submit)submit.disabled=false;}
   });
-  if (feedbackForm) feedbackForm.addEventListener("submit", async event => {
-    event.preventDefault();
-    const submit = feedbackForm.querySelector('button[type="submit"]');
-    const rating = Number(ratingInput?.value || 0);
-    const review = $("feedbackReview")?.value.trim() || "";
-    const displayName = $("feedbackName")?.value.trim() || "";
-    const trap = $("feedbackWebsite")?.value.trim() || "";
-    if (trap) return;
-    if (rating < 1 || rating > 5) { toast("Please select a star rating first."); return; }
-    if (review.length < 3) { toast("Please write a short review or suggestion."); return; }
-    submit.disabled = true;
-    submit.textContent = "Sending…";
-    try {
-      await supa("/rest/v1/site_feedback", {
-        method: "POST",
-        headers: { Prefer: "return=minimal" },
-        body: JSON.stringify({
-          rating,
-          review: review.slice(0,1200),
-          display_name: displayName.slice(0,60) || null,
-          language: ["pa","hi","en"].includes(language) ? language : "en",
-          status: "pending"
-        })
-      });
-      feedbackForm.reset();
-      if (ratingInput) ratingInput.value = "";
-      document.querySelectorAll("[data-feedback-rating]").forEach(star => { star.classList.remove("selected"); star.setAttribute("aria-pressed","false"); });
-      $("feedbackRatingHint").textContent = "Choose a rating";
-      $("feedbackThanks").textContent = "Thank you! Your feedback has been sent for review before it appears publicly.";
-      $("feedbackThanks").classList.remove("hidden");
-      await loadPublicFeedback();
-    } catch (error) {
-      toast("Feedback could not be sent: " + error.message);
-    } finally {
-      submit.disabled = false;
-      submit.textContent = "Send Feedback";
-    }
+  const supportInboxList=$("supportInboxList");
+  if(supportInboxList)supportInboxList.addEventListener("click",event=>{
+    const answer=event.target.closest("[data-support-answer]"),close=event.target.closest("[data-support-close]");
+    if(answer){const card=answer.closest("[data-support-card]");closeSupportInquiry(answer.dataset.supportAnswer,card?.querySelector(".support-reply-input")?.value.trim()||"");}
+    if(close)closeSupportInquiry(close.dataset.supportClose,"");
   });
-  const adminFeedbackList = $("adminFeedbackList");
-  if (adminFeedbackList) adminFeedbackList.addEventListener("click", event => {
-    const approve = event.target.closest("[data-feedback-approve]");
-    const reject = event.target.closest("[data-feedback-reject]");
-    if (approve) moderateFeedback(approve.dataset.feedbackApprove, "published");
-    if (reject) moderateFeedback(reject.dataset.feedbackReject, "rejected");
-  });
+  $("refreshSupportInboxBtn")?.addEventListener("click",loadSupportInbox);
   loadPublicFeedback();
-  window.addEventListener("indojobalert-refresh-feedback", loadAdminFeedback);
+  window.addEventListener("indojobalert-refresh-feedback",loadAdminFeedback);
+  window.addEventListener("indojobalert-refresh-support",loadSupportInbox);
 
   /* Start website */
 
