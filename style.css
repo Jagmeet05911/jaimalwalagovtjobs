@@ -1374,3 +1374,15 @@ img,video,iframe{max-width:100%}
 .support-inquiry-card{padding:12px;border:1px solid var(--border,#d8e0ea);border-radius:12px;margin:10px 0}
 .support-inquiry-card p{white-space:pre-wrap;overflow-wrap:anywhere}
 .support-reply-input{width:100%;box-sizing:border-box;border:1px solid var(--border,#d8e0ea);border-radius:9px;padding:9px;background:var(--surface,#fff);color:inherit;font:inherit;margin:5px 0 8px}
+
+/* Feedback form integrated into the help chat */
+.chat-feedback-entry{padding:8px 12px;border-top:1px solid var(--border,#d8e0ea);background:var(--panel,#fff)}
+.chat-feedback-entry button{width:100%;border:1px solid var(--border,#d8e0ea);border-radius:10px;padding:10px;background:var(--surface,#f7f9fc);color:inherit;font-weight:700;cursor:pointer}
+.chat-feedback-form{padding:12px;display:grid;gap:9px;background:var(--panel,#fff);border-top:1px solid var(--border,#d8e0ea)}
+.chat-feedback-stars{display:flex;gap:7px}
+.chat-feedback-stars button{border:0;background:transparent;color:#e5a000;font-size:28px;line-height:1;cursor:pointer;padding:2px}
+.chat-feedback-stars button.selected{color:#e5a000}
+.chat-feedback-form textarea{width:100%;box-sizing:border-box;border:1px solid var(--border,#d8e0ea);border-radius:9px;padding:10px;background:var(--surface,#fff);color:inherit;font:inherit;resize:vertical}
+.chat-feedback-form>button{border:0;border-radius:9px;padding:10px;background:#1557a6;color:#fff;font-weight:700;cursor:pointer}
+.chat-feedback-form>button:disabled{opacity:.45;cursor:not-allowed}
+.chat-feedback-form small{font-size:11px;color:var(--muted,#65748b)}
