@@ -1185,3 +1185,32 @@ img,video,iframe{max-width:100%}
   .job-card,.job-item,.admin-card{min-width:0!important;max-width:100%!important}
   table{display:block!important;max-width:100%!important;overflow-x:auto!important}
 }
+
+
+/* FINAL BANNER RESTORE: preserve the original 1600x500 artwork ratio on every screen. */
+.brand-banner{
+  display:block!important;
+  width:100%!important;
+  max-width:1600px!important;
+  height:auto!important;
+  aspect-ratio:auto!important;
+  margin:0 auto 12px!important;
+  padding:0!important;
+  overflow:hidden!important;
+  border-radius:0 0 14px 14px!important;
+  line-height:0!important;
+  background:#071b52!important;
+}
+.brand-banner img{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  max-height:none!important;
+  min-height:0!important;
+  object-fit:contain!important;
+  object-position:center!important;
+}
+@media(max-width:760px){
+  .brand-banner{width:100%!important;margin:0 auto 8px!important;border-radius:0 0 10px 10px!important}
+  .brand-banner img{width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important}
+}
