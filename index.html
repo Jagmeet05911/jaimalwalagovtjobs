@@ -17,7 +17,7 @@
   <title>IndoJobAlert | India Jobs, Latest Govt Jobs & Private Jobs</title>
   <link rel="manifest" href="manifest.json">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="style.css?v=20261129-help-chat">
+  <link rel="stylesheet" href="style.css?v=20261129-chat-feedback">
 </head>
 <body>
   <a class="brand-banner" href="#homeView" aria-label="IndoJobAlert home"><img src="assets/jobmitra-jaimalwala-banner.svg?v=20261129-wide-motivational" alt="ਸਤਿਨਾਮ ਸ੍ਰੀ ਵਾਹਿਗੁਰੂ • ੴ • ॐ नमः शिवाय • ੴ ਜੈ ਮਹਾਕਾਲ ॐ • IndoJobAlert"></a>
@@ -189,6 +189,16 @@
       <input id="chatVisitorName" maxlength="60" placeholder="ਤੁਹਾਡਾ ਨਾਮ (ਚੋਣਵਾਂ)" aria-label="Your name (optional)">
       <div class="chat-compose"><input id="chatMessageInput" maxlength="1500" minlength="3" required placeholder="ਆਪਣਾ ਸਵਾਲ ਇੱਥੇ ਲਿਖੋ…" aria-label="Type your question"><button type="submit" aria-label="Send message">➤</button></div>
     </form>
+    <div class="chat-feedback-entry"><button id="openChatFeedback" type="button">⭐ Rate & Share Feedback</button></div>
+    <div id="chatFeedbackForm" class="chat-feedback-form hidden">
+      <strong>How was your experience?</strong>
+      <div class="chat-feedback-stars" role="group" aria-label="Choose a rating">
+        <button type="button" data-chat-rating="1" aria-label="1 star">☆</button><button type="button" data-chat-rating="2" aria-label="2 stars">☆</button><button type="button" data-chat-rating="3" aria-label="3 stars">☆</button><button type="button" data-chat-rating="4" aria-label="4 stars">☆</button><button type="button" data-chat-rating="5" aria-label="5 stars">☆</button>
+      </div>
+      <textarea id="chatFeedbackReview" rows="3" maxlength="1200" placeholder="Write your review or suggestion…"></textarea>
+      <button id="sendChatFeedback" type="button" disabled>Send Feedback</button>
+      <small>Your review appears publicly only after admin approval.</small>
+    </div>
     <div class="feedback-public"><strong>Visitor reviews</strong><p id="feedbackRatingSummary" class="feedback-summary">Loading ratings…</p><div id="publicFeedbackList"></div></div>
     <small class="feedback-privacy">If I cannot answer, your question goes to the site admin for review. Do not share personal documents, OTPs or passwords.</small>
   </section>
@@ -197,7 +207,7 @@
   <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script>
   <script src="dashboard.js?v=20261122-categories-v3"></script>
   <script src="bottom-nav.js?v=20261122-nav-fix"></script>
-  <script src="app.js?v=20261129-help-chat"></script>
+  <script src="app.js?v=20261129-chat-feedback"></script>
   <script src="filters.js?v=20261128-all-state-filters"></script>
   <script src="festival-greetings.js?v=20261107" defer></script>
   <script src="growth-tools.js?v=20261128-indojobalert" defer></script>
