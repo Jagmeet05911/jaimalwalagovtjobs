@@ -13,8 +13,20 @@
 <circle cx="1370" cy="170" r="190" fill="url(#sun)"/>
 <path d="M0 278Q280 220 520 285T1030 260T1600 270V340H0Z" fill="#04112e" opacity=".42"/>
 <path d="M0 36H1600" stroke="#e9ad2d" stroke-opacity=".42" stroke-width="2"/>
-<text x="42" y="27" fill="#ffe7a0" font-family="Noto Sans Gurmukhi,sans-serif" font-size="18" font-weight="700">ਸਤਿਨਾਮ ਸ੍ਰੀ ਵਾਹਿਗੁਰੂ</text>
-<text x="1558" y="27" text-anchor="end" fill="#ffe7a0" font-family="Noto Sans Devanagari,sans-serif" font-size="18" font-weight="700">ॐ नमः शिवाय</text>
+<style>
+ @keyframes sacredCycle {0%,42%{opacity:1}48%,94%{opacity:0}100%{opacity:1}}
+ @keyframes logoCycle {0%,42%{opacity:0}48%,94%{opacity:1}100%{opacity:0}}
+ .sacred-state{animation:sacredCycle 7s ease-in-out infinite}
+ .logo-state{animation:logoCycle 7s ease-in-out infinite}
+ @media (prefers-reduced-motion:reduce){.sacred-state,.logo-state{animation:none}.logo-state{opacity:0}.sacred-state{opacity:1}}
+</style>
+<g class="sacred-state" text-anchor="middle" font-family="Noto Sans Gurmukhi,sans-serif" font-weight="800" fill="#ffe7a0">
+ <text x="800" y="48" font-size="25">ਸਤਿਨਾਮ ਸ੍ਰੀ ਵਾਹਿਗੁਰੂ</text>
+</g>
+<g class="logo-state" transform="translate(800 24)" text-anchor="middle">
+ <circle r="21" fill="#09204b" stroke="url(#gold)" stroke-width="3"/>
+ <text y="9" font-family="Arial,sans-serif" font-size="23" font-weight="900" fill="#fff">I<tspan fill="#ffc43d">J</tspan></text>
+</g>
 <!-- Left: knowledge and new beginnings -->
 <g transform="translate(86 85)">
  <circle cx="94" cy="76" r="72" fill="url(#sun)"/>
@@ -25,11 +37,12 @@
  <path d="M18 210H170" stroke="#e9ad2d" stroke-width="4" stroke-linecap="round" opacity=".8"/>
 </g>
 <!-- Main brand -->
-<g text-anchor="middle" font-family="Arial,sans-serif">
- <text x="800" y="143" font-size="91" font-weight="900" letter-spacing="-3" fill="url(#white)">Indo<tspan fill="url(#gold)">Job</tspan><tspan fill="url(#white)">Alert</tspan></text>
- <path d="M510 164H1090" stroke="url(#gold)" stroke-width="3" stroke-linecap="round" opacity=".85"/>
- <text x="800" y="216" font-family="Noto Sans Gurmukhi,sans-serif" font-size="43" font-weight="800" fill="#ffe39a">ਤੁਹਾਡੀ ਮਿਹਨਤ, ਤੁਹਾਡੀ ਮੰਜ਼ਿਲ</text>
- <text x="800" y="258" font-size="22" font-weight="700" letter-spacing="3" fill="#e6efff">YOUR DREAM  •  YOUR CAREER  •  YOUR FUTURE</text>
+<g text-anchor="middle">
+ <text x="800" y="112" font-family="Noto Sans Gurmukhi,sans-serif" font-size="31" font-weight="800" fill="#ffe39a">ੴ</text>
+ <text x="800" y="178" font-family="Noto Sans Devanagari,Noto Sans Gurmukhi,sans-serif" font-size="67" font-weight="900" fill="url(#white)">ਜੈ ਮਹਾਕਾਲ</text>
+ <text x="800" y="218" font-family="Noto Sans Devanagari,sans-serif" font-size="31" font-weight="800" fill="#ffc43d">ॐ</text>
+ <path d="M510 232H1090" stroke="url(#gold)" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+ <text x="800" y="278" font-family="Arial,sans-serif" font-size="43" font-weight="900" letter-spacing="-1" fill="url(#white)">Indo<tspan fill="url(#gold)">Job</tspan><tspan fill="url(#white)">Alert</tspan></text>
 </g>
 <!-- Right: career climb and achievement flag -->
 <g transform="translate(1270 72)">
