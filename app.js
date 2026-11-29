@@ -45,8 +45,8 @@
     if (authenticated) {
       if (!accessToken) throw new Error("Please sign in to the Admin Panel first.");
       headers.Authorization = "Bearer " + accessToken;
-    } else if (memberToken || accessToken) {
-      headers.Authorization = "Bearer " + (memberToken || accessToken);
+    } else if (adminUser && accessToken || memberToken || accessToken) {
+      headers.Authorization = "Bearer " + ((adminUser && accessToken) ? accessToken : (memberToken || accessToken));
     }
     const response = await fetch(SUPABASE_URL + path, { ...options, headers });
     const body = await response.text();
@@ -302,7 +302,7 @@
       event.preventDefault();const button=$("memberSignupForm").querySelector('button[type="submit"]');button.disabled=true;setAccountMessage("Creating your account…");
       const name=$("memberSignupName").value.trim(),email=$("memberSignupEmail").value.trim(),password=$("memberSignupPassword").value;
       try{
-        const result=await fetch(SUPABASE_URL+"/auth/v1/signup",{method:"POST",headers:{apikey:SUPABASE_KEY,"Content-Type":"application/json"},body:JSON.stringify({email,password,data:{display_name:name}})});
+        const result=await fetch(SUPABASE_URL+"/auth/v1/signup?redirect_to="+encodeURIComponent(location.origin+location.pathname),{method:"POST",headers:{apikey:SUPABASE_KEY,"Content-Type":"application/json"},body:JSON.stringify({email,password,data:{display_name:name}})});
         const data=await result.json();if(!result.ok)throw new Error(data.msg||data.message||data.error_description||"Sign up failed");
         $("memberSignupPassword").value="";
         if(data.access_token){await activateMemberSession(data,name);setAccountMessage("Account created successfully. Welcome!");}
