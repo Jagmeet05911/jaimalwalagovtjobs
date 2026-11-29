@@ -1967,7 +1967,7 @@
       }
       const token=getChatVisitorToken();
       const inboxQuestion="ਪੰਜਾਬੀ ਅਨੁਵਾਦ (Admin ਲਈ):\n"+(result.translatedQuestion||question)+"\n\nਮੂਲ ਸਵਾਲ ("+chatVisitorLanguage+"): "+question;
-      const rows=await supa("/rest/v1/support_inquiries?select=id",{method:"POST",headers:{Prefer:"return=representation"},body:JSON.stringify({
+      const rows=await supa("/rest/v1/support_inquiries?select=id",{method:"POST",headers:{Prefer:"return=representation","x-visitor-token":token},body:JSON.stringify({
         question:inboxQuestion.slice(0,1500),visitor_name:name.slice(0,60)||null,
         language:chatVisitorLanguage,status:"pending",visitor_token:token
       })});
