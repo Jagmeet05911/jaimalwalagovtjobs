@@ -1905,6 +1905,53 @@
     }catch(error){addChatBubble("ਮਾਫ਼ ਕਰਨਾ, ਹੁਣੇ ਸਵਾਲ ਭੇਜਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ। ਕੁਝ ਸਮੇਂ ਬਾਅਦ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।","bot");console.warn("Support inquiry submission failed:",error);}
     finally{if(submit)submit.disabled=false;}
   });
+  // Rating and review submission inside the help-chat panel.
+  let selectedChatRating = 0;
+  const openChatFeedback = $("openChatFeedback"), chatFeedbackForm = $("chatFeedbackForm");
+  const chatFeedbackReview = $("chatFeedbackReview"), sendChatFeedback = $("sendChatFeedback");
+  function paintChatRating() {
+    document.querySelectorAll("[data-chat-rating]").forEach(button => {
+      const value = Number(button.dataset.chatRating || 0);
+      button.textContent = value <= selectedChatRating ? "★" : "☆";
+      button.classList.toggle("selected", value <= selectedChatRating);
+    });
+    if (sendChatFeedback) sendChatFeedback.disabled = !(selectedChatRating && (chatFeedbackReview?.value.trim().length || 0) >= 3);
+  }
+  openChatFeedback?.addEventListener("click", () => {
+    chatFeedbackForm?.classList.toggle("hidden");
+    chatFeedbackForm?.scrollIntoView({behavior:"smooth",block:"nearest"});
+  });
+  document.querySelectorAll("[data-chat-rating]").forEach(button => button.addEventListener("click", () => {
+    selectedChatRating = Number(button.dataset.chatRating || 0);
+    paintChatRating();
+  }));
+  chatFeedbackReview?.addEventListener("input", paintChatRating);
+  sendChatFeedback?.addEventListener("click", async () => {
+    const review = chatFeedbackReview?.value.trim() || "";
+    if (!selectedChatRating || review.length < 3) return;
+    sendChatFeedback.disabled = true;
+    try {
+      await supa("/rest/v1/site_feedback", {
+        method:"POST", headers:{Prefer:"return=minimal"},
+        body:JSON.stringify({
+          rating:selectedChatRating, review:review.slice(0,1200),
+          display_name:$("chatVisitorName")?.value.trim().slice(0,60) || null,
+          language:["pa","hi","en"].includes(language) ? language : "en",
+          status:"pending"
+        })
+      });
+      addChatBubble("ਤੁਹਾਡਾ ਰੇਟਿੰਗ ਅਤੇ ਫੀਡਬੈਕ ਮਿਲ ਗਿਆ ਹੈ। Admin ਮਨਜ਼ੂਰੀ ਤੋਂ ਬਾਅਦ ਇਹ Reviews ਵਿੱਚ ਦਿਖੇਗਾ।","bot");
+      chatFeedbackReview.value = "";
+      selectedChatRating = 0;
+      paintChatRating();
+      chatFeedbackForm?.classList.add("hidden");
+      await loadPublicFeedback();
+    } catch (error) {
+      addChatBubble("ਫੀਡਬੈਕ ਭੇਜਣ ਵਿੱਚ ਦਿੱਕਤ ਆਈ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।","bot");
+      console.warn("Chat feedback submission failed:",error);
+      paintChatRating();
+    }
+  });
   const supportInboxList=$("supportInboxList");
   if(supportInboxList)supportInboxList.addEventListener("click",event=>{
     const answer=event.target.closest("[data-support-answer]"),close=event.target.closest("[data-support-close]");
