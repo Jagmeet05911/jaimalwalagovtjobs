@@ -1,12 +1,12 @@
 "use strict";
-const CACHE_NAME = "indojobalert-portal-v78";
+const CACHE_NAME = "indojobalert-portal-v79";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./manifest.json",
   "./icons/app-icon.svg",
   "./icons/jobmitra-logo.svg?v=5",
-  "./assets/jobmitra-jaimalwala-banner.svg?v=20261128-sync-two-banner-scenes",
+  "./assets/jobmitra-jaimalwala-banner.svg?v=20261129-wide-motivational",
   "./style.css?v=20261128-nav-order",
   "./dashboard.js?v=20261122-categories-v3",
   "./bottom-nav.js?v=20261122-nav-fix",
