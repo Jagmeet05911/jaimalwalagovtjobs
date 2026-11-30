@@ -791,9 +791,8 @@
         lang === "pa" ? "English" : lang === "en" ? "हिन्दी" : "ਪੰਜਾਬੀ";
     }
 
-    if ($("searchInput")) {
-      $("searchInput").placeholder =
-        t("searchPlaceholder");
+    if ($("portalSearchInput")) {
+      $("portalSearchInput").placeholder = t("searchPlaceholder");
     }
 
     if ($("locationFilter") &&
@@ -1056,11 +1055,21 @@
     return "Other";
   }
 
+  let activeJobSearch = "";
+
+  function jobMatchesActiveSearch(job) {
+    if (!activeJobSearch) return true;
+    const searchable = [job.title, job.department, job.category, job.location, job.state, job.eligibility, job.qualification, job.description, job.description_en, job.description_pa, job.post_name, job.organization, job.tags]
+      .filter(Boolean).join(" ").toLocaleLowerCase();
+    return searchable.includes(activeJobSearch);
+  }
+
   function renderJobs() {
     if (!$("jobsDirectory")) return;
     const published = jobs.filter(job =>
       job.status === "published" &&
-      !["private jobs", "results", "admit cards", "forms / admissions"].includes(String(job.category || "").toLowerCase())
+      !["private jobs", "results", "admit cards", "forms / admissions"].includes(String(job.category || "").toLowerCase()) &&
+      jobMatchesActiveSearch(job)
     );
 
     // Separate government vacancies into clear job-type sections.
@@ -1094,6 +1103,8 @@
       '</section>';
     if ($("publishedCount")) $("publishedCount").textContent = published.length;
     if ($("emptyJobs")) $("emptyJobs").classList.toggle("hidden", published.length > 0);
+    if ($("emptyTitle") && activeJobSearch && published.length === 0) $("emptyTitle").textContent = "No matching government jobs found";
+    if ($("emptyText") && activeJobSearch && published.length === 0) $("emptyText").textContent = "Try another job title, department, qualification or state.";
     attachSaveButtons($("jobsDirectory"));
   }
 
@@ -1102,7 +1113,8 @@
     const items = jobs.filter(job =>
       job.status === "published" &&
       isDeadlineActive(job) &&
-      String(job.category || "").toLowerCase() === "private jobs"
+      String(job.category || "").toLowerCase() === "private jobs" &&
+      jobMatchesActiveSearch(job)
     );
     const groups = new Map();
     items.forEach(job => {
@@ -1117,6 +1129,8 @@
     $("privateJobsList").innerHTML = sections;
     if ($("privateJobsCount")) $("privateJobsCount").textContent = String(items.length);
     if ($("emptyPrivateJobs")) $("emptyPrivateJobs").classList.toggle("hidden", items.length > 0);
+    const privateEmptyText = $("emptyPrivateJobs")?.querySelector("p");
+    if (privateEmptyText && activeJobSearch && items.length === 0) privateEmptyText.textContent = "No matching private jobs found. Try another keyword.";
     attachSaveButtons($("privateJobsList"));
   }
 
@@ -1679,7 +1693,7 @@
     if (action === "search") {
       switchView("jobsView");
       $("jobsView")?.scrollIntoView({ behavior: "smooth", block: "start" });
-      window.setTimeout(() => $("searchInput")?.focus(), 350);
+      window.setTimeout(() => $("portalSearchInput")?.focus(), 350);
       return;
     }
 
@@ -1734,15 +1748,20 @@
     );
   }
 
-  /* Search */
-
-  if ($("searchInput")) {
-
-    $("searchInput").addEventListener(
-      "input",
-      renderJobs
-    );
-  }
+  /* Search: connect the visible navigation search form to both job directories. */
+  const portalSearchForm = $("portalSearchForm");
+  portalSearchForm?.addEventListener("submit", event => {
+    event.preventDefault();
+    activeJobSearch = String($("portalSearchInput")?.value || "").trim().toLocaleLowerCase();
+    const governmentMatches = jobs.filter(job => job.status === "published" && !["private jobs", "results", "admit cards", "forms / admissions"].includes(String(job.category || "").toLowerCase()) && jobMatchesActiveSearch(job));
+    const privateMatches = jobs.filter(job => job.status === "published" && isDeadlineActive(job) && String(job.category || "").toLowerCase() === "private jobs" && jobMatchesActiveSearch(job));
+    renderJobs();
+    renderPrivateJobs();
+    const destination = activeJobSearch && governmentMatches.length === 0 && privateMatches.length > 0 ? "privateJobsView" : "jobsView";
+    switchView(destination);
+    $(destination)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (activeJobSearch.length >= 2) recordMemberActivity("search", null, activeJobSearch);
+  });
 
   if ($("locationFilter")) {
 
@@ -1951,9 +1970,7 @@
       if(job)recordMemberActivity("view",job.id,job.title+" · "+(job.department||""));
     }
   },true);
-  $("searchInput")?.addEventListener("change",()=>{
-    const query=$("searchInput").value.trim();if(query.length>=2)recordMemberActivity("search",null,query);
-  });
+
   // Record a privacy-conscious Apply Online click in the existing analytics table.
   // The database stores only a random browser key, date and job ID path; no personal details.
   document.addEventListener("click", (event) => {
