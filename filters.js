@@ -10,7 +10,7 @@
     const style = document.createElement("style");
     style.id = "simpleJobFilterStyles";
     style.textContent = `
-      .job-filter-panel{margin:12px 0 18px;padding:14px;background:#fff;border:1px solid var(--line,#dfe7f1);border-radius:14px;box-shadow:0 6px 18px #203c6408}
+      .job-card[hidden]{display:none!important}.directory-section[hidden]{display:none!important}.job-filter-panel{margin:12px 0 18px;padding:14px;background:#fff;border:1px solid var(--line,#dfe7f1);border-radius:14px;box-shadow:0 6px 18px #203c6408}
       .job-filter-title{display:flex;justify-content:space-between;gap:8px;align-items:center;margin:0 0 10px;font-size:14px;font-weight:800;color:var(--navy,#123b72)}
       .job-filter-row{display:grid;grid-template-columns:minmax(210px,1.6fr) auto repeat(3,minmax(125px,1fr)) auto;gap:9px;align-items:end}
       .job-filter-row label{display:grid;gap:5px;font-size:11px;font-weight:800;color:var(--muted,#64748b)}
@@ -99,6 +99,7 @@
         card.hidden = !show;
         if (show) visible++;
       });
+      container.querySelectorAll(".directory-section").forEach(section => { section.hidden = ![...section.querySelectorAll(".job-card")].some(card => !card.hidden); });
       count.textContent = visible + " of " + cards().length + " jobs";
       quickButtons.forEach(button => button.classList.toggle("active", qualification.value === button.dataset.quick));
       let empty = container.querySelector(":scope > .filter-no-results");
