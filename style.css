@@ -1415,3 +1415,23 @@ body>.brand-banner>img{
   object-fit:contain!important;
   object-position:center!important;
 }
+
+
+/* Compact banner height only; keep its full-width presentation and centered artwork. */
+body>.brand-banner{
+  height:28vw!important;
+  max-height:430px!important;
+  min-height:0!important;
+  overflow:hidden!important;
+}
+body>.brand-banner>img{
+  width:100%!important;
+  height:100%!important;
+  max-height:none!important;
+  min-height:0!important;
+  object-fit:cover!important;
+  object-position:center!important;
+}
+@media(max-width:760px){
+  body>.brand-banner{height:28vw!important;max-height:112px!important}
+}
