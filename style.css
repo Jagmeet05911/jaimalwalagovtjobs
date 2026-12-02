@@ -1442,3 +1442,10 @@ body>.brand-banner{height:clamp(110px,22vw,350px)!important;max-height:350px!imp
 body>.brand-banner>img{width:100%!important;height:100%!important;max-height:none!important;min-height:0!important;object-fit:fill!important;object-position:center!important}
 @media(max-width:760px){body>.brand-banner{height:78px!important;max-height:78px!important}}
 @media(max-width:420px){body>.brand-banner{height:68px!important;max-height:68px!important}}
+
+
+/* Final compact banner sizing: preserve full-width artwork, reduce vertical footprint. */
+body>.brand-banner{height:clamp(105px,15vw,210px)!important;max-height:210px!important;min-height:0!important;overflow:hidden!important}
+body>.brand-banner>img{display:block!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;object-fit:fill!important;object-position:center!important}
+@media(max-width:760px){body>.brand-banner{height:82px!important;max-height:82px!important}}
+@media(max-width:420px){body>.brand-banner{height:70px!important;max-height:70px!important}}
