@@ -1435,3 +1435,10 @@ body>.brand-banner>img{
 @media(max-width:760px){
   body>.brand-banner{height:28vw!important;max-height:112px!important}
 }
+
+
+/* Smaller banner height, keeping the full artwork and full viewport width. */
+body>.brand-banner{height:clamp(110px,22vw,350px)!important;max-height:350px!important;overflow:hidden!important}
+body>.brand-banner>img{width:100%!important;height:100%!important;max-height:none!important;min-height:0!important;object-fit:fill!important;object-position:center!important}
+@media(max-width:760px){body>.brand-banner{height:78px!important;max-height:78px!important}}
+@media(max-width:420px){body>.brand-banner{height:68px!important;max-height:68px!important}}
