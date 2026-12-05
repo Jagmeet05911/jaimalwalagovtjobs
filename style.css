@@ -1538,3 +1538,25 @@ body > a.brand-banner > img{
 @media(max-width:420px){
  body > a.brand-banner{height:58px!important;min-height:58px!important;max-height:58px!important}
 }
+
+
+/* Layout correction: body and banner share the viewport width; no centering offsets. */
+html,body{width:100%!important;min-width:0!important;margin:0!important;padding-left:0!important;padding-right:0!important}
+body>a.brand-banner{
+  position:relative!important;left:0!important;right:auto!important;transform:none!important;
+  display:block!important;float:none!important;clear:both!important;
+  width:100%!important;max-width:100%!important;
+  height:120px!important;min-height:120px!important;max-height:120px!important;
+  margin:0 0 6px 0!important;padding:0!important;
+  box-sizing:border-box!important;overflow:hidden!important;
+}
+body>a.brand-banner>img{
+  position:absolute!important;inset:0!important;
+  display:block!important;width:100%!important;height:100%!important;
+  min-width:100%!important;max-width:100%!important;
+  min-height:100%!important;max-height:100%!important;
+  margin:0!important;padding:0!important;
+  object-fit:fill!important;object-position:center!important;
+}
+@media(max-width:760px){body>a.brand-banner{height:68px!important;min-height:68px!important;max-height:68px!important}}
+@media(max-width:420px){body>a.brand-banner{height:58px!important;min-height:58px!important;max-height:58px!important}}
