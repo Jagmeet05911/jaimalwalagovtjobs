@@ -1462,3 +1462,41 @@ body > a.brand-banner > img{display:block!important;width:100%!important;height:
  body > a.brand-banner{height:58px!important;max-height:58px!important}
  body > a.brand-banner > img{height:58px!important;max-height:58px!important}
 }
+
+
+/* Banner alignment repair: pin the artwork to the full viewport, not a partial column. */
+html body > a.brand-banner{
+  position:relative!important;
+  display:block!important;
+  box-sizing:border-box!important;
+  width:100vw!important;
+  max-width:none!important;
+  height:120px!important;
+  min-height:120px!important;
+  max-height:120px!important;
+  margin:0 0 6px calc(50% - 50vw)!important;
+  padding:0!important;
+  overflow:hidden!important;
+  background:#071b52!important;
+  border-radius:0 0 12px 12px!important;
+}
+html body > a.brand-banner > img{
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  min-width:100%!important;
+  max-width:none!important;
+  min-height:100%!important;
+  max-height:none!important;
+  margin:0!important;
+  object-fit:fill!important;
+  object-position:center center!important;
+}
+@media(max-width:760px){
+  html body > a.brand-banner{height:68px!important;min-height:68px!important;max-height:68px!important}
+}
+@media(max-width:420px){
+  html body > a.brand-banner{height:58px!important;min-height:58px!important;max-height:58px!important}
+}
