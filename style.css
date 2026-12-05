@@ -1449,3 +1449,16 @@ body>.brand-banner{height:clamp(105px,15vw,210px)!important;max-height:210px!imp
 body>.brand-banner>img{display:block!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;object-fit:fill!important;object-position:center!important}
 @media(max-width:760px){body>.brand-banner{height:82px!important;max-height:82px!important}}
 @media(max-width:420px){body>.brand-banner{height:70px!important;max-height:70px!important}}
+
+
+/* Hard cap banner height so page content is visible immediately. */
+body > a.brand-banner{display:block!important;width:100%!important;height:120px!important;max-height:120px!important;min-height:0!important;overflow:hidden!important;margin:0 0 6px!important;padding:0!important}
+body > a.brand-banner > img{display:block!important;width:100%!important;height:120px!important;max-height:120px!important;min-height:0!important;object-fit:fill!important;object-position:center!important}
+@media(max-width:760px){
+ body > a.brand-banner{height:68px!important;max-height:68px!important}
+ body > a.brand-banner > img{height:68px!important;max-height:68px!important}
+}
+@media(max-width:420px){
+ body > a.brand-banner{height:58px!important;max-height:58px!important}
+ body > a.brand-banner > img{height:58px!important;max-height:58px!important}
+}
