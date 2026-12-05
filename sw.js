@@ -1,5 +1,5 @@
 "use strict";
-const CACHE_NAME = "indojobalert-portal-v98";
+const CACHE_NAME = "indojobalert-portal-v99";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -10,7 +10,7 @@ const APP_SHELL = [
   "./style.css?v=20261205-banner-hard-cap",
   "./dashboard.js?v=20261122-categories-v3",
   "./bottom-nav.js?v=20261129-bottom-nav-click-fix",
-  "./app.js?v=20261130-search-fix",
+  "./app.js?v=20261205-home-scroll-top",
   "./filters.js?v=20261202-filter-visibility-fix",
   "./festival-greetings.js?v=20261107",
   "./growth-tools.js?v=20261128-indojobalert-final"
