@@ -869,10 +869,12 @@
       renderAdmin();
     }
 
-    // Keep navigation tabs useful: jump to the selected section after it is shown.
-    const destination = $(id);
-    if (destination) {
-      destination.scrollIntoView({ behavior: "smooth", block: "start" });
+    // Home always returns visitors to the very top; other tabs open their section.
+    if (id === "homeView") {
+      window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+    } else {
+      const destination = $(id);
+      if (destination) destination.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   }
 
