@@ -1418,9 +1418,9 @@ body > a.brand-banner{
   width:100vw!important;
   min-width:100vw!important;
   max-width:none!important;
-  height:170px!important;
-  min-height:170px!important;
-  max-height:170px!important;
+  height:190px!important;
+  min-height:190px!important;
+  max-height:190px!important;
   margin:0 0 6px!important;
   padding:0!important;
   border:0!important;
@@ -1443,8 +1443,8 @@ body > a.brand-banner > img{
   object-position:center!important;
 }
 @media(max-width:760px){
-  body > a.brand-banner{height:100px!important;min-height:100px!important;max-height:100px!important}
+  body > a.brand-banner{height:112px!important;min-height:112px!important;max-height:112px!important}
 }
 @media(max-width:420px){
-  body > a.brand-banner{height:86px!important;min-height:86px!important;max-height:86px!important}
+  body > a.brand-banner{height:96px!important;min-height:96px!important;max-height:96px!important}
 }
