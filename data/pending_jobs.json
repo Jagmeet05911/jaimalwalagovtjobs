@@ -13,7 +13,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "SSSC",
@@ -29,7 +29,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "SSSC",
@@ -45,7 +45,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "SSSC",
@@ -61,7 +61,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "SSSC",
@@ -77,7 +77,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "SSSC",
@@ -93,7 +93,71 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
+  },
+  {
+    "source": "IBPS",
+    "title": "RECRUITMENT EXAMS",
+    "department": "Institute of Banking Personnel Selection",
+    "location": "All India",
+    "category": "Banking",
+    "noticeType": "job",
+    "eligibility": "Auto-discovered official-page notice. Check the source page for dates, eligibility and links before publishing.",
+    "url": "https://www.ibps.in/recruitment/",
+    "applyUrl": "",
+    "admitCardUrl": "",
+    "deadline": "",
+    "verified": false,
+    "needsReview": true,
+    "sourceChecked": "2026-12-08"
+  },
+  {
+    "source": "IBPS",
+    "title": "CRP - CLERKS",
+    "department": "Institute of Banking Personnel Selection",
+    "location": "All India",
+    "category": "Banking",
+    "noticeType": "job",
+    "eligibility": "Auto-discovered official-page notice. Check the source page for dates, eligibility and links before publishing.",
+    "url": "https://www.ibps.in/clerical-cadre/",
+    "applyUrl": "",
+    "admitCardUrl": "",
+    "deadline": "",
+    "verified": false,
+    "needsReview": true,
+    "sourceChecked": "2026-12-08"
+  },
+  {
+    "source": "IBPS",
+    "title": "CRP - SPECIALIST OFFICERS",
+    "department": "Institute of Banking Personnel Selection",
+    "location": "All India",
+    "category": "Banking",
+    "noticeType": "job",
+    "eligibility": "Auto-discovered official-page notice. Check the source page for dates, eligibility and links before publishing.",
+    "url": "https://www.ibps.in/specialist-officers/",
+    "applyUrl": "",
+    "admitCardUrl": "",
+    "deadline": "",
+    "verified": false,
+    "needsReview": true,
+    "sourceChecked": "2026-12-08"
+  },
+  {
+    "source": "IBPS",
+    "title": "Personnel Selection Services for Recruitment, Promotion and Placement",
+    "department": "Institute of Banking Personnel Selection",
+    "location": "All India",
+    "category": "Banking",
+    "noticeType": "job",
+    "eligibility": "Auto-discovered official-page notice. Check the source page for dates, eligibility and links before publishing.",
+    "url": "https://www.ibps.in/services/",
+    "applyUrl": "",
+    "admitCardUrl": "",
+    "deadline": "",
+    "verified": false,
+    "needsReview": true,
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "UPPSC",
@@ -109,7 +173,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "UPPSC",
@@ -125,7 +189,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "UPPSC",
@@ -141,7 +205,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "UPPSC",
@@ -157,7 +221,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "UPPSC",
@@ -173,7 +237,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "UPPSC",
@@ -189,7 +253,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "UPPSC",
@@ -205,7 +269,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "UPPSC",
@@ -221,7 +285,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "UPPSC",
@@ -237,7 +301,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "UPPSC",
@@ -253,7 +317,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "UPPSC",
@@ -269,7 +333,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "UPPSC",
@@ -285,23 +349,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
-  },
-  {
-    "source": "UPPSC",
-    "title": "RESULT OF ADVT. NO. D-1/E-1/2026, MEDICAL EDUCATION DEPARTMENT U.P. (ALLOPATHY),..",
-    "department": "Uttar Pradesh Public Service Commission",
-    "location": "Uttar Pradesh",
-    "category": "Results",
-    "noticeType": "result",
-    "eligibility": "Auto-discovered official-page notice. Check the source page for dates, eligibility and links before publishing.",
-    "url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagk3H4ltFfLCjhRbeHv+Wx86",
-    "applyUrl": "",
-    "admitCardUrl": "",
-    "deadline": "",
-    "verified": false,
-    "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "UPPSC",
@@ -317,7 +365,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "UPPSC",
@@ -333,7 +381,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "UPPSC",
@@ -349,7 +397,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "UPPSC",
@@ -365,7 +413,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "UPPSC",
@@ -381,7 +429,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "UPPSC",
@@ -397,7 +445,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "UPPSC",
@@ -413,7 +461,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "UPPSC",
@@ -429,7 +477,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "UPPSC",
@@ -445,7 +493,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "UPPSC",
@@ -461,7 +509,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "UPPSC",
@@ -477,7 +525,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "BPSC Bihar",
@@ -493,7 +541,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "BPSC Bihar",
@@ -509,7 +557,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "BPSC Bihar",
@@ -525,7 +573,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "OPSC Odisha",
@@ -541,7 +589,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "DSSSB Delhi",
@@ -557,7 +605,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "DSSSB Delhi",
@@ -573,7 +621,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "DSSSB Delhi",
@@ -589,7 +637,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "DSSSB Delhi",
@@ -605,7 +653,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "DSSSB Delhi",
@@ -621,7 +669,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "DSSSB Delhi",
@@ -637,7 +685,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "DSSSB Delhi",
@@ -653,7 +701,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "DSSSB Delhi",
@@ -669,7 +717,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "India Post",
@@ -685,7 +733,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "India Post",
@@ -701,7 +749,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "ISRO",
@@ -717,7 +765,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "ISRO",
@@ -733,7 +781,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "ISRO",
@@ -749,7 +797,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "ISRO",
@@ -765,7 +813,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "ISRO",
@@ -781,7 +829,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "ISRO",
@@ -797,7 +845,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "ISRO",
@@ -813,7 +861,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "ISRO",
@@ -829,7 +877,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "ISRO",
@@ -845,7 +893,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "ISRO",
@@ -861,7 +909,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "ISRO",
@@ -877,7 +925,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "ISRO",
@@ -893,7 +941,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "ISRO",
@@ -909,7 +957,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "ISRO",
@@ -925,7 +973,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "ISRO",
@@ -941,7 +989,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "NCS",
@@ -957,7 +1005,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "NCS",
@@ -973,7 +1021,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "NCS",
@@ -989,7 +1037,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "NCS",
@@ -1005,7 +1053,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "Figma",
@@ -1019,7 +1067,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "Datadog",
@@ -1033,7 +1081,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "GitLab",
@@ -1047,7 +1095,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "Duolingo",
@@ -1061,247 +1109,7 @@
     "deadline": "",
     "verified": false,
     "needsReview": true,
-    "sourceChecked": "2026-12-07"
-  },
-  {
-    "source": "IBPS",
-    "title": "CRP Specialist Officers",
-    "department": "Institute of Banking Personnel Selection",
-    "location": "All India",
-    "category": "Banking",
-    "noticeType": "job",
-    "eligibility": "Auto-discovered official-page notice. Check the source page for dates, eligibility and links before publishing.",
-    "url": "https://www.ibps.in/index.php/specialist-officers/",
-    "applyUrl": "",
-    "admitCardUrl": "",
-    "deadline": "",
-    "verified": false,
-    "needsReview": true,
-    "sourceChecked": "2026-12-07"
-  },
-  {
-    "source": "IBPS",
-    "title": "Provisional Allotment under Reserve List for CRP-RRBs–XIV-Officer Scale –I, II & III",
-    "department": "Institute of Banking Personnel Selection",
-    "location": "All India",
-    "category": "Railway",
-    "noticeType": "job",
-    "eligibility": "Auto-discovered official-page notice. Check the source page for dates, eligibility and links before publishing.",
-    "url": "https://www.ibps.in/index.php/rural-bank-xiv/",
-    "applyUrl": "",
-    "admitCardUrl": "",
-    "deadline": "",
-    "verified": false,
-    "needsReview": true,
-    "sourceChecked": "2026-12-07"
-  },
-  {
-    "source": "IBPS",
-    "title": "Online Preliminary Exam Call Letter for CRP-RRBs-XV- Office Assistant (Multipurpose)",
-    "department": "Institute of Banking Personnel Selection",
-    "location": "All India",
-    "category": "Admit Cards",
-    "noticeType": "admit_card",
-    "eligibility": "Auto-discovered official-page notice. Check the source page for dates, eligibility and links before publishing.",
-    "url": "https://www.ibps.in/index.php/rural-bank-xv/",
-    "applyUrl": "",
-    "admitCardUrl": "https://www.ibps.in/index.php/rural-bank-xv/",
-    "deadline": "",
-    "verified": false,
-    "needsReview": true,
-    "sourceChecked": "2026-12-07"
-  },
-  {
-    "source": "IBPS",
-    "title": "PSB Lateral Recruitment of Specialist Officers Registration From 01-Dec-2026",
-    "department": "Institute of Banking Personnel Selection",
-    "location": "All India",
-    "category": "Banking",
-    "noticeType": "job",
-    "eligibility": "Auto-discovered official-page notice. Check the source page for dates, eligibility and links before publishing.",
-    "url": "https://ibpsreg.ibps.in/psbltoct26/",
-    "applyUrl": "",
-    "admitCardUrl": "",
-    "deadline": "",
-    "verified": false,
-    "needsReview": true,
-    "sourceChecked": "2026-12-07"
-  },
-  {
-    "source": "IBPS",
-    "title": "SBI Recruitment of SCO (Rajbhasha Adhikari (JMGS-I)) Registration From 30-Nov-2026",
-    "department": "Institute of Banking Personnel Selection",
-    "location": "All India",
-    "category": "Banking",
-    "noticeType": "job",
-    "eligibility": "Auto-discovered official-page notice. Check the source page for dates, eligibility and links before publishing.",
-    "url": "https://ibpsreg.ibps.in/sbirajmoct26/",
-    "applyUrl": "",
-    "admitCardUrl": "",
-    "deadline": "",
-    "verified": false,
-    "needsReview": true,
-    "sourceChecked": "2026-12-07"
-  },
-  {
-    "source": "IBPS",
-    "title": "IEB Direct Recruitment Drive for Management Trainees and Managers Registration From 27-Nov-2026",
-    "department": "Institute of Banking Personnel Selection",
-    "location": "All India",
-    "category": "Banking",
-    "noticeType": "job",
-    "eligibility": "Auto-discovered official-page notice. Check the source page for dates, eligibility and links before publishing.",
-    "url": "https://ibpsreg.ibps.in/iebmtmnov26/",
-    "applyUrl": "",
-    "admitCardUrl": "",
-    "deadline": "",
-    "verified": false,
-    "needsReview": true,
-    "sourceChecked": "2026-12-07"
-  },
-  {
-    "source": "IBPS",
-    "title": "BMC Promotion for the post of Senior Inspector (Licence) Qualified Registration From 26-Nov-2026",
-    "department": "Institute of Banking Personnel Selection",
-    "location": "All India",
-    "category": "Banking",
-    "noticeType": "job",
-    "eligibility": "Auto-discovered official-page notice. Check the source page for dates, eligibility and links before publishing.",
-    "url": "https://ibpsreg.ibps.in/bmcsioct26/",
-    "applyUrl": "",
-    "admitCardUrl": "",
-    "deadline": "",
-    "verified": false,
-    "needsReview": true,
-    "sourceChecked": "2026-12-07"
-  },
-  {
-    "source": "IBPS",
-    "title": "SIDBI Recruitment of Officers Registration From 21-Nov-2026",
-    "department": "Institute of Banking Personnel Selection",
-    "location": "All India",
-    "category": "Banking",
-    "noticeType": "job",
-    "eligibility": "Auto-discovered official-page notice. Check the source page for dates, eligibility and links before publishing.",
-    "url": "https://ibpsreg.ibps.in/sidbimay26/",
-    "applyUrl": "",
-    "admitCardUrl": "",
-    "deadline": "",
-    "verified": false,
-    "needsReview": true,
-    "sourceChecked": "2026-12-07"
-  },
-  {
-    "source": "IBPS",
-    "title": "SBI Recruitment Of Specialist Cadre Officers on Regular Basis Registration From 20-Nov-2026",
-    "department": "Institute of Banking Personnel Selection",
-    "location": "All India",
-    "category": "Banking",
-    "noticeType": "job",
-    "eligibility": "Auto-discovered official-page notice. Check the source page for dates, eligibility and links before publishing.",
-    "url": "https://ibpsreg.ibps.in/sbifteoct26/",
-    "applyUrl": "",
-    "admitCardUrl": "",
-    "deadline": "",
-    "verified": false,
-    "needsReview": true,
-    "sourceChecked": "2026-12-07"
-  },
-  {
-    "source": "IBPS",
-    "title": "MANIT Recruitment of various Group ‘B’ & ‘C’ Non-Teaching Positions Registration From 13-Nov-2026",
-    "department": "Institute of Banking Personnel Selection",
-    "location": "All India",
-    "category": "Banking",
-    "noticeType": "job",
-    "eligibility": "Auto-discovered official-page notice. Check the source page for dates, eligibility and links before publishing.",
-    "url": "https://ibpsreg.ibps.in/manitboct26/",
-    "applyUrl": "",
-    "admitCardUrl": "",
-    "deadline": "",
-    "verified": false,
-    "needsReview": true,
-    "sourceChecked": "2026-12-07"
-  },
-  {
-    "source": "IBPS",
-    "title": "SBI Recruitment of Specialist Cadre Officers (Manager (Security) / Deputy Manager (Security)) Registration From 04-Nov-2026",
-    "department": "Institute of Banking Personnel Selection",
-    "location": "All India",
-    "category": "Banking",
-    "noticeType": "job",
-    "eligibility": "Auto-discovered official-page notice. Check the source page for dates, eligibility and links before publishing.",
-    "url": "https://ibpsreg.ibps.in/sbirscooct26/",
-    "applyUrl": "",
-    "admitCardUrl": "",
-    "deadline": "",
-    "verified": false,
-    "needsReview": true,
-    "sourceChecked": "2026-12-07"
-  },
-  {
-    "source": "IBPS",
-    "title": "RECRUITMENT EXAMS",
-    "department": "Institute of Banking Personnel Selection",
-    "location": "All India",
-    "category": "Banking",
-    "noticeType": "job",
-    "eligibility": "Auto-discovered official-page notice. Check the source page for dates, eligibility and links before publishing.",
-    "url": "https://www.ibps.in/index.php/recruitment/",
-    "applyUrl": "",
-    "admitCardUrl": "",
-    "deadline": "",
-    "verified": false,
-    "needsReview": true,
-    "sourceChecked": "2026-12-07"
-  },
-  {
-    "source": "IBPS",
-    "title": "CRP - CLERKS",
-    "department": "Institute of Banking Personnel Selection",
-    "location": "All India",
-    "category": "Banking",
-    "noticeType": "job",
-    "eligibility": "Auto-discovered official-page notice. Check the source page for dates, eligibility and links before publishing.",
-    "url": "https://www.ibps.in/index.php/clerical-cadre",
-    "applyUrl": "",
-    "admitCardUrl": "",
-    "deadline": "",
-    "verified": false,
-    "needsReview": true,
-    "sourceChecked": "2026-12-07"
-  },
-  {
-    "source": "IBPS",
-    "title": "CRP - SPECIALIST OFFICERS",
-    "department": "Institute of Banking Personnel Selection",
-    "location": "All India",
-    "category": "Banking",
-    "noticeType": "job",
-    "eligibility": "Auto-discovered official-page notice. Check the source page for dates, eligibility and links before publishing.",
-    "url": "https://www.ibps.in/index.php/specialist-officers",
-    "applyUrl": "",
-    "admitCardUrl": "",
-    "deadline": "",
-    "verified": false,
-    "needsReview": true,
-    "sourceChecked": "2026-12-07"
-  },
-  {
-    "source": "IBPS",
-    "title": "Personnel Selection Services for Recruitment, Promotion and Placement",
-    "department": "Institute of Banking Personnel Selection",
-    "location": "All India",
-    "category": "Banking",
-    "noticeType": "job",
-    "eligibility": "Auto-discovered official-page notice. Check the source page for dates, eligibility and links before publishing.",
-    "url": "https://www.ibps.in/index.php/services",
-    "applyUrl": "",
-    "admitCardUrl": "",
-    "deadline": "",
-    "verified": false,
-    "needsReview": true,
-    "sourceChecked": "2026-12-07"
+    "sourceChecked": "2026-12-08"
   },
   {
     "source": "Punjab Agricultural University (PAU)",
