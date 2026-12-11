@@ -32,7 +32,16 @@
         <a class="choice" href="#mp3-tool"><span class="ico" aria-hidden="true">🎵</span><b>Video to MP3</b><p>Extract audio from your own video and save it as an MP3 file.</p></a>
       </nav>
 
-      <section class="panel" id="video-tool" aria-labelledby="video-title">
+
+      <section class="panel" id="link-tool" aria-labelledby="link-title">
+        <h2 id="link-title">🔗 Open a Video Link</h2>
+        <p class="small" style="margin-bottom:14px">Paste a direct video-file URL (for example, a public .mp4 or .webm file) that you own or are allowed to use. Social-platform page links are not supported.</p>
+        <label for="mediaUrl" class="small">Direct video file URL</label>
+        <input id="mediaUrl" type="url" inputmode="url" placeholder="https://example.com/my-video.mp4" style="display:block;width:100%;margin-top:8px;padding:13px;border-radius:10px;border:1px solid #45617e;background:#0b1525;color:#f3f6fb">
+        <button class="btn" id="loadUrlBtn" type="button">Load video link</button>
+        <p class="status" id="linkStatus" role="status" aria-live="polite">A direct media-file URL is required. Some hosts block browser access (CORS).</p>
+      </section>
+\n      <section class="panel" id="video-tool" aria-labelledby="video-title">
         <h2 id="video-title">🎬 Video Preview & Save</h2>
         <div class="drop">
           <strong>Choose a video from your phone or computer</strong>
@@ -93,7 +102,34 @@
       $('videoStatus').textContent = 'Video ready. Use “Save video copy” to save it to your device.';
     });
 
-    $('audioVideoFile').addEventListener('change', () => {
+
+    $('loadUrlBtn').addEventListener('click', async () => {
+      const raw = $('mediaUrl').value.trim();
+      if (!raw) { $('linkStatus').textContent = 'Paste a direct video-file URL first.'; return; }
+      let url;
+      try { url = new URL(raw); } catch { $('linkStatus').textContent = 'Please enter a valid URL.'; return; }
+      if (url.protocol !== 'https:' && url.protocol !== 'http:') { $('linkStatus').textContent = 'Only http/https links are supported.'; return; }
+      $('loadUrlBtn').disabled = true;
+      $('linkStatus').textContent = 'Trying to load the direct video file…';
+      try {
+        const response = await fetch(url.href, { mode: 'cors' });
+        if (!response.ok) throw new Error('The host did not return a video file.');
+        const blob = await response.blob();
+        if (!blob.type.startsWith('video/')) throw new Error('That link did not return a recognizable video file. Paste a direct .mp4 or .webm file URL.');
+        const nameFromUrl = decodeURIComponent(url.pathname.split('/').pop() || 'linked-video.mp4');
+        const file = new File([blob], nameFromUrl, { type: blob.type });
+        const videoTransfer = new DataTransfer(); videoTransfer.items.add(file);
+        $('videoFile').files = videoTransfer.files;
+        $('videoFile').dispatchEvent(new Event('change'));
+        const audioTransfer = new DataTransfer(); audioTransfer.items.add(file);
+        $('audioVideoFile').files = audioTransfer.files;
+        $('audioVideoFile').dispatchEvent(new Event('change'));
+        $('linkStatus').textContent = 'Video loaded. You can preview/save it above or convert it to MP3 below.';
+      } catch (error) {
+        $('linkStatus').textContent = 'Could not load this link. Use a direct video-file URL from a host that allows browser access (CORS), or choose the file from your device. YouTube, Facebook and Instagram page links are not direct media files.';
+      } finally { $('loadUrlBtn').disabled = false; }
+    });
+\n    $('audioVideoFile').addEventListener('change', () => {
       const file = $('audioVideoFile').files?.[0];
       $('convertBtn').disabled = !file || !file.type.startsWith('video/');
       $('mp3Status').textContent = file ? (file.type.startsWith('video/') ? 'Ready to convert: ' + file.name : 'Please choose a valid video file.') : 'Choose a video to enable MP3 conversion.';
