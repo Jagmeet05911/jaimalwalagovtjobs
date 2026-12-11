@@ -57,6 +57,14 @@
         <p class="status" id="videoStatus" role="status" aria-live="polite">Choose a video to preview it.</p>
       </section>
 
+      <section class="panel" id="link-tool" aria-labelledby="link-title">
+        <h2 id="link-title">🔗 Paste a direct video link</h2>
+        <p class="small" style="margin-bottom:12px">Use a direct link to a video file you own or are authorized to download (for example, an MP4 URL). Social-media page links are not supported.</p>
+        <input id="mediaUrl" type="url" placeholder="https://example.com/my-video.mp4" aria-label="Direct video file URL" style="width:100%;padding:13px;border-radius:10px;border:1px solid var(--line);background:#0b1525;color:var(--text)">
+        <button class="btn" id="loadLinkBtn" type="button">Load video link</button>
+        <p class="status" id="linkStatus" role="status" aria-live="polite">Paste a direct media-file URL. The source server must allow browser access (CORS).</p>
+      </section>
+
       <section class="panel" id="mp3-tool" aria-labelledby="mp3-title">
         <h2 id="mp3-title">🎵 Convert Video to MP3</h2>
         <p class="small" style="margin-bottom:15px">Select a video you own or have permission to edit. Audio extraction runs on your device. The first conversion downloads the conversion engine, so it may take a little while and use mobile data.</p>
@@ -83,7 +91,7 @@
   <script type="module">
     const $ = id => document.getElementById(id);
     $('year').textContent = new Date().getFullYear();
-    let videoUrl = null, mp3Url = null, ffmpeg = null, ffmpegLoading = null;
+    let videoUrl = null, mp3Url = null, ffmpeg = null, ffmpegLoading = null, selectedVideo = null;
     $('videoFile').addEventListener('change', () => {
       const file = $('videoFile').files?.[0];
       if (!file) return;
@@ -131,10 +139,43 @@
     });
 \n    $('audioVideoFile').addEventListener('change', () => {
       const file = $('audioVideoFile').files?.[0];
-      $('convertBtn').disabled = !file || !file.type.startsWith('video/');
+      selectedVideo = file && file.type.startsWith('video/') ? file : null;
+      $('convertBtn').disabled = !selectedVideo;
       $('mp3Status').textContent = file ? (file.type.startsWith('video/') ? 'Ready to convert: ' + file.name : 'Please choose a valid video file.') : 'Choose a video to enable MP3 conversion.';
       $('saveMp3').hidden = true;
       if (mp3Url) { URL.revokeObjectURL(mp3Url); mp3Url = null; }
+    });
+
+    $('loadLinkBtn').addEventListener('click', async () => {
+      const raw = $('mediaUrl').value.trim();
+      let url;
+      try { url = new URL(raw); } catch { $('linkStatus').textContent = 'Please enter a valid direct video-file URL.'; return; }
+      if (url.protocol !== 'https:' && url.protocol !== 'http:') { $('linkStatus').textContent = 'Only HTTP or HTTPS links are supported.'; return; }
+      $('loadLinkBtn').disabled = true;
+      $('linkStatus').textContent = 'Loading the media file…';
+      try {
+        const response = await fetch(url.href, { mode: 'cors' });
+        if (!response.ok) throw new Error('The source did not provide the file.');
+        const type = (response.headers.get('content-type') || '').split(';')[0].trim();
+        if (!type.startsWith('video/')) throw new Error('This is not a direct video-file URL. Use an MP4 or another video file link.');
+        const blob = await response.blob();
+        if (blob.size > 150 * 1024 * 1024) throw new Error('The file is larger than the 150 MB starter limit.');
+        const name = decodeURIComponent(url.pathname.split('/').pop() || 'linked-video.mp4');
+        selectedVideo = new File([blob], name, { type: type || 'video/mp4' });
+        $('convertBtn').disabled = false;
+        $('mp3Status').textContent = 'Video link loaded: ' + name + '. You can now convert it to MP3.';
+        if (videoUrl) URL.revokeObjectURL(videoUrl);
+        videoUrl = URL.createObjectURL(blob);
+        $('player').src = videoUrl;
+        $('videoResult').style.display = 'block';
+        $('videoDetails').textContent = name;
+        $('saveVideo').href = videoUrl;
+        $('saveVideo').download = name;
+        $('videoStatus').textContent = 'Linked video ready to save.';
+        $('linkStatus').textContent = 'Video loaded successfully. You can save it or convert it to MP3 below.';
+      } catch (err) {
+        $('linkStatus').textContent = err.message || 'Could not load this link. The host may block browser access (CORS), or the URL may be a platform page instead of a direct video file.';
+      } finally { $('loadLinkBtn').disabled = false; }
     });
 
     async function getFFmpeg() {
@@ -162,7 +203,7 @@
     }
 
     $('convertBtn').addEventListener('click', async () => {
-      const file = $('audioVideoFile').files?.[0];
+      const file = selectedVideo;
       if (!file || !file.type.startsWith('video/')) return;
       if (file.size > 150 * 1024 * 1024) {
         $('mp3Status').textContent = 'This starter tool supports files up to 150 MB. Try a shorter or smaller video.';
