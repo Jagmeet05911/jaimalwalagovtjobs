@@ -29,7 +29,7 @@
     const bikramiYear = year + (month >= 3 && !(month === 3 && day < 14) ? 57 : 56);
     desiNode.textContent = (punjabiDays[weekday] || weekday) + "\n" + toGurmukhi(elapsed + 1) + " " + start.n + " " + toGurmukhi(bikramiYear);
     const englishDate = new Intl.DateTimeFormat("en-IN", {timeZone:"Asia/Kolkata",day:"numeric",month:"short",year:"numeric"}).format(new Date());
-    englishNode.textContent = weekday + "\\n" + englishDate;
+    englishNode.textContent = weekday + "\n" + englishDate;
   }
 
   // Supabase public configuration. Row Level Security protects all job records.
@@ -2262,7 +2262,10 @@
     });
   }
 
-  updateBannerDates();\n  window.setInterval(updateBannerDates, 60000);\n\n  setLanguage("en");
+  updateBannerDates();
+  window.setInterval(updateBannerDates, 60000);
+
+  setLanguage("en");
   recordSiteVisit();
   const refreshAnalyticsButton = $("refreshAnalyticsBtn");
   if (refreshAnalyticsButton) refreshAnalyticsButton.addEventListener("click", loadPrivateAnalytics);
