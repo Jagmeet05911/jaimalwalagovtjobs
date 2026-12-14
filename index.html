@@ -18,10 +18,33 @@
   <title>IndoJobAlert | India Jobs, Latest Govt Jobs & Private Jobs</title>
   <link rel="manifest" href="manifest.json">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="style.css?v=20261214-banner-dual-date">
+  <link rel="stylesheet" href="style.css?v=20261214-banner-inline-date">
 </head>
 <body>
   <a class="brand-banner" href="#homeView" aria-label="IndoJobAlert home"><img src="assets/jobmitra-jaimalwala-banner.svg?v=20261207-svg-fullwidth-v107" alt="IndoJobAlert jobs portal banner"><span class="banner-date banner-date-desi" id="bannerDesiDate" lang="pa" aria-label="ਅੱਜ ਦੀ ਦੇਸੀ ਤਾਰੀਖ"></span><span class="banner-date banner-date-english" id="bannerEnglishDate" lang="en" aria-label="Today's English date"></span></a>
+  <script>
+  (function(){
+    function paintIndoJobAlertDate(){
+      var left=document.getElementById("bannerDesiDate"),right=document.getElementById("bannerEnglishDate");
+      if(!left||!right)return;
+      var now=new Date(),parts=new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",year:"numeric",month:"numeric",day:"numeric",weekday:"long"}).formatToParts(now);
+      var p={};parts.forEach(function(x){p[x.type]=x.value;});
+      var y=Number(p.year),m=Number(p.month),d=Number(p.day),wd=p.weekday;
+      var days={Monday:"ਸੋਮਵਾਰ",Tuesday:"ਮੰਗਲਵਾਰ",Wednesday:"ਬੁੱਧਵਾਰ",Thursday:"ਵੀਰਵਾਰ",Friday:"ਸ਼ੁੱਕਰਵਾਰ",Saturday:"ਸ਼ਨੀਵਾਰ",Sunday:"ਐਤਵਾਰ"};
+      var starts=[{m:1,d:13,n:"ਮਾਘ"},{m:2,d:12,n:"ਫੱਗਣ"},{m:3,d:14,n:"ਚੇਤ"},{m:4,d:14,n:"ਵੈਸਾਖ"},{m:5,d:15,n:"ਜੇਠ"},{m:6,d:15,n:"ਹਾੜ"},{m:7,d:16,n:"ਸਾਵਣ"},{m:8,d:16,n:"ਭਾਦੋਂ"},{m:9,d:15,n:"ਅੱਸੂ"},{m:10,d:15,n:"ਕੱਤਕ"},{m:11,d:14,n:"ਮੱਘਰ"},{m:12,d:14,n:"ਪੋਹ"}];
+      var start=null;for(var i=0;i<starts.length;i++){if(m>starts[i].m||(m===starts[i].m&&d>=starts[i].d))start=starts[i];}
+      if(!start)start=starts[11];
+      var sy=(m===1||m===2||m===3&&d<14)?y-1:y;
+      var elapsed=Math.floor((Date.UTC(y,m-1,d)-Date.UTC(sy,start.m-1,start.d))/86400000)+1;
+      var gur=function(v){return String(v).replace(/[0-9]/g,function(n){return "੦੧੨੩੪੫੬੭੮੯"[Number(n)];});};
+      var by=y+((m>3||(m===3&&d>=14))?57:56);
+      left.textContent=(days[wd]||wd)+"\n"+gur(elapsed)+" "+start.n+" "+gur(by);
+      right.textContent=wd+"\n"+new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",day:"numeric",month:"short",year:"numeric"}).format(now);
+    }
+    paintIndoJobAlertDate();window.setInterval(paintIndoJobAlertDate,60000);
+    document.addEventListener("visibilitychange",function(){if(!document.hidden)paintIndoJobAlertDate();});
+  })();
+  </script>
   <div class="topline"><div class="topline-inner"><span>📢 <span id="toplineText">Government Jobs Across Punjab and India</span></span><span class="topline-right"><span class="live-dot"></span> Independent information portal • Not a government website</span></div></div>
   <section class="job-ticker" aria-label="Latest government and private job updates">
     <div class="ticker-row ticker-government">
