@@ -30,15 +30,25 @@
       var now=new Date(),parts=new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",year:"numeric",month:"numeric",day:"numeric",weekday:"long"}).formatToParts(now);
       var p={};parts.forEach(function(x){p[x.type]=x.value;});
       var y=Number(p.year),m=Number(p.month),d=Number(p.day),wd=p.weekday;
+      var today=Date.UTC(y,m-1,d);
       var days={Monday:"ਸੋਮਵਾਰ",Tuesday:"ਮੰਗਲਵਾਰ",Wednesday:"ਬੁੱਧਵਾਰ",Thursday:"ਵੀਰਵਾਰ",Friday:"ਸ਼ੁੱਕਰਵਾਰ",Saturday:"ਸ਼ਨੀਵਾਰ",Sunday:"ਐਤਵਾਰ"};
-      var starts=[{m:1,d:13,n:"ਮਾਘ"},{m:2,d:12,n:"ਫੱਗਣ"},{m:3,d:14,n:"ਚੇਤ"},{m:4,d:14,n:"ਵੈਸਾਖ"},{m:5,d:15,n:"ਜੇਠ"},{m:6,d:15,n:"ਹਾੜ"},{m:7,d:16,n:"ਸਾਵਣ"},{m:8,d:16,n:"ਭਾਦੋਂ"},{m:9,d:15,n:"ਅੱਸੂ"},{m:10,d:15,n:"ਕੱਤਕ"},{m:11,d:14,n:"ਮੱਘਰ"},{m:12,d:14,n:"ਪੋਹ"}];
-      var start=null;for(var i=0;i<starts.length;i++){if(m>starts[i].m||(m===starts[i].m&&d>=starts[i].d))start=starts[i];}
-      if(!start)start=starts[11];
-      var sy=(m===1||m===2||m===3&&d<14)?y-1:y;
-      var elapsed=Math.floor((Date.UTC(y,m-1,d)-Date.UTC(sy,start.m-1,start.d))/86400000)+1;
-      var gur=function(v){return String(v).replace(/[0-9]/g,function(n){return "੦੧੨੩੪੫੬੭੮੯"[Number(n)];});};
-      var by=y+((m>3||(m===3&&d>=14))?57:56);
-      left.textContent=(days[wd]||wd)+"\n"+gur(elapsed)+" "+start.n+" "+gur(by);
+      var months=[
+        ["2026-01-13","ਮਾਘ"],["2026-02-12","ਫੱਗਣ"],["2026-03-14","ਚੇਤ"],["2026-04-14","ਵੈਸਾਖ"],["2026-05-15","ਜੇਠ"],["2026-06-15","ਹਾੜ"],["2026-07-16","ਸਾਵਣ"],["2026-08-17","ਭਾਦੋਂ"],["2026-09-17","ਅੱਸੂ"],["2026-10-17","ਕੱਤਕ"],["2026-11-16","ਮੱਘਰ"],["2026-12-16","ਪੋਹ"],
+        ["2027-01-14","ਮਾਘ"],["2027-02-13","ਫੱਗਣ"],["2027-03-15","ਚੇਤ"],["2027-04-14","ਵੈਸਾਖ"],["2027-05-15","ਜੇਠ"],["2027-06-15","ਹਾੜ"],["2027-07-16","ਸਾਵਣ"],["2027-08-17","ਭਾਦੋਂ"],["2027-09-17","ਅੱਸੂ"],["2027-10-17","ਕੱਤਕ"],["2027-11-16","ਮੱਘਰ"],["2027-12-16","ਪੋਹ"]
+      ];
+      var active=null;
+      months.forEach(function(item){
+        var a=item[0].split("-").map(Number),stamp=Date.UTC(a[0],a[1]-1,a[2]);
+        if(stamp<=today)active={stamp:stamp,name:item[1],year:a[0]};
+      });
+      if(active){
+        var desiDay=Math.floor((today-active.stamp)/86400000)+1;
+        var gur=function(v){return String(v).replace(/[0-9]/g,function(n){return "੦੧੨੩੪੫੬੭੮੯"[Number(n)];});};
+        var nanakshahiYear=y>=2027&&m>=3&&d>=15?559:(y>2027?559:558);
+        left.textContent=(days[wd]||wd)+"\n"+gur(desiDay)+" "+active.name+" "+gur(nanakshahiYear);
+      }else{
+        left.textContent="ਦੇਸੀ ਤਾਰੀਖ\nਅਪਡੇਟ ਜਾਰੀ";
+      }
       right.textContent=wd+"\n"+new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",day:"numeric",month:"short",year:"numeric"}).format(now);
     }
     paintIndoJobAlertDate();window.setInterval(paintIndoJobAlertDate,60000);
