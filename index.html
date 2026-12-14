@@ -32,10 +32,11 @@
       var y=Number(p.year),m=Number(p.month),d=Number(p.day),wd=p.weekday;
       var today=Date.UTC(y,m-1,d);
       var days={Monday:"ਸੋਮਵਾਰ",Tuesday:"ਮੰਗਲਵਾਰ",Wednesday:"ਬੁੱਧਵਾਰ",Thursday:"ਵੀਰਵਾਰ",Friday:"ਸ਼ੁੱਕਰਵਾਰ",Saturday:"ਸ਼ਨੀਵਾਰ",Sunday:"ਐਤਵਾਰ"};
-      var months=[
-        ["2026-01-13","ਮਾਘ"],["2026-02-12","ਫੱਗਣ"],["2026-03-14","ਚੇਤ"],["2026-04-14","ਵੈਸਾਖ"],["2026-05-15","ਜੇਠ"],["2026-06-15","ਹਾੜ"],["2026-07-16","ਸਾਵਣ"],["2026-08-17","ਭਾਦੋਂ"],["2026-09-17","ਅੱਸੂ"],["2026-10-17","ਕੱਤਕ"],["2026-11-16","ਮੱਘਰ"],["2026-12-16","ਪੋਹ"],
-        ["2027-01-14","ਮਾਘ"],["2027-02-13","ਫੱਗਣ"],["2027-03-15","ਚੇਤ"],["2027-04-14","ਵੈਸਾਖ"],["2027-05-15","ਜੇਠ"],["2027-06-15","ਹਾੜ"],["2027-07-16","ਸਾਵਣ"],["2027-08-17","ਭਾਦੋਂ"],["2027-09-17","ਅੱਸੂ"],["2027-10-17","ਕੱਤਕ"],["2027-11-16","ਮੱਘਰ"],["2027-12-16","ਪੋਹ"]
-      ];
+      var months=[];
+      var monthStarts=[["01-13","ਮਾਘ"],["02-12","ਫੱਗਣ"],["03-14","ਚੇਤ"],["04-14","ਵੈਸਾਖ"],["05-15","ਜੇਠ"],["06-15","ਹਾੜ"],["07-16","ਸਾਵਣ"],["08-16","ਭਾਦੋਂ"],["09-15","ਅੱਸੂ"],["10-15","ਕੱਤਕ"],["11-14","ਮੱਘਰ"],["12-14","ਪੋਹ"]];
+      for(var calendarYear=y-1;calendarYear<=y+1;calendarYear++){
+        monthStarts.forEach(function(item){months.push([calendarYear+"-"+item[0],item[1]]);});
+      }
       var active=null;
       months.forEach(function(item){
         var a=item[0].split("-").map(Number),stamp=Date.UTC(a[0],a[1]-1,a[2]);
@@ -44,7 +45,7 @@
       if(active){
         var desiDay=Math.floor((today-active.stamp)/86400000)+1;
         var gur=function(v){return String(v).replace(/[0-9]/g,function(n){return "੦੧੨੩੪੫੬੭੮੯"[Number(n)];});};
-        var nanakshahiYear=y>=2027&&m>=3&&d>=15?559:(y>2027?559:558);
+        var nanakshahiYear=y-1469+((m>3||(m===3&&d>=14))?1:0);
         left.textContent=(days[wd]||wd)+"\n"+gur(desiDay)+" "+active.name+" "+gur(nanakshahiYear);
       }else{
         left.textContent="ਦੇਸੀ ਤਾਰੀਖ\nਅਪਡੇਟ ਜਾਰੀ";
