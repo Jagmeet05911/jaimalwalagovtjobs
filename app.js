@@ -27,7 +27,7 @@
     const elapsed = Math.floor((Date.UTC(year,month-1,day)-Date.UTC(startYear,start.m-1,start.d))/86400000);
     const toGurmukhi = value => String(value).replace(/[0-9]/g, digit => "੦੧੨੩੪੫੬੭੮੯"[Number(digit)]);
     const bikramiYear = year + (month >= 3 && !(month === 3 && day < 14) ? 57 : 56);
-    desiNode.textContent = (punjabiDays[weekday] || weekday) + "\\n" + toGurmukhi(elapsed + 1) + " " + start.n + " " + toGurmukhi(bikramiYear);
+    desiNode.textContent = (punjabiDays[weekday] || weekday) + "\n" + toGurmukhi(elapsed + 1) + " " + start.n + " " + toGurmukhi(bikramiYear);
     const englishDate = new Intl.DateTimeFormat("en-IN", {timeZone:"Asia/Kolkata",day:"numeric",month:"short",year:"numeric"}).format(new Date());
     englishNode.textContent = weekday + "\\n" + englishDate;
   }
