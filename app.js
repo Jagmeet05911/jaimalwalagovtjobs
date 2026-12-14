@@ -1532,6 +1532,19 @@
     target.classList.toggle("home-notice-moving", published.length > 1);
   }
 
+  // Google Translate initially translates the page, but job notices arrive later
+  // from Supabase. Re-apply the visitor's active translation after those nodes render.
+  function refreshDynamicTranslations() {
+    const picker = document.querySelector(".goog-te-combo");
+    if (!picker || !picker.value) return; // English/original language needs no translation.
+    window.setTimeout(() => {
+      const currentPicker = document.querySelector(".goog-te-combo");
+      if (currentPicker && currentPicker.value) {
+        currentPicker.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+    }, 180);
+  }
+
   function renderAll() {
     renderLatestJobTicker();
     renderVerticalHomeNotices();
@@ -1551,6 +1564,7 @@
     renderResults();
     renderForms();
     renderAdmin();
+    refreshDynamicTranslations();
 
     const sharedJobId = decodeURIComponent((window.location.hash || "").replace(/^#job-/, ""));
     if (window.location.hash.startsWith("#job-") && sharedJobId) {
