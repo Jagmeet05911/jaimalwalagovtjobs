@@ -1,5 +1,5 @@
 "use strict";
-const CACHE_NAME = "indojobalert-portal-v115";
+const CACHE_NAME = "indojobalert-portal-v116";
 const APP_SHELL = [
   "./",
   "./index.html",
