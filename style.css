@@ -1459,7 +1459,7 @@ body>a.brand-banner>.banner-date{
   border-radius:10px;background:rgba(3,24,75,.78);
   color:#fff2b0;text-shadow:0 1px 3px #00143e;
   font-family:"Noto Sans Gurmukhi","Noto Sans",Arial,sans-serif;
-  font-size:clamp(9px,1.15vw,18px);font-weight:800;line-height:1.45;
+  font-size:clamp(9px,1.15vw,18px);font-weight:800;line-height:1.45;white-space:pre-line;
   white-space:normal;pointer-events:none;
 }
 body>a.brand-banner>.banner-date-desi{left:2%}
