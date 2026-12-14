@@ -3,6 +3,35 @@
 
   const $ = (id) => document.getElementById(id);
 
+  // Show the Indian weekday and Punjabi solar Bikrami month/date on the banner.
+  function updateBannerDates() {
+    const desiNode = $("bannerDesiDate");
+    const englishNode = $("bannerEnglishDate");
+    if (!desiNode || !englishNode) return;
+    const parts = new Intl.DateTimeFormat("en-IN", {
+      timeZone: "Asia/Kolkata", year: "numeric", month: "numeric", day: "numeric", weekday: "long"
+    }).formatToParts(new Date());
+    const get = (type) => parts.find(part => part.type === type)?.value || "";
+    const year = Number(get("year")), month = Number(get("month")), day = Number(get("day"));
+    const weekday = get("weekday");
+    const punjabiDays = {Monday:"ਸੋਮਵਾਰ",Tuesday:"ਮੰਗਲਵਾਰ",Wednesday:"ਬੁੱਧਵਾਰ",Thursday:"ਵੀਰਵਾਰ",Friday:"ਸ਼ੁੱਕਰਵਾਰ",Saturday:"ਸ਼ਨੀਵਾਰ",Sunday:"ਐਤਵਾਰ"};
+    const months = [
+      {m:12,d:14,n:"ਪੋਹ"},{m:11,d:14,n:"ਮੱਘਰ"},{m:10,d:15,n:"ਕੱਤਕ"},
+      {m:9,d:15,n:"ਅੱਸੂ"},{m:8,d:16,n:"ਭਾਦੋਂ"},{m:7,d:16,n:"ਸਾਵਣ"},
+      {m:6,d:15,n:"ਹਾੜ"},{m:5,d:15,n:"ਜੇਠ"},{m:4,d:14,n:"ਵੈਸਾਖ"},
+      {m:3,d:14,n:"ਚੇਤ"},{m:2,d:12,n:"ਫੱਗਣ"},{m:1,d:13,n:"ਮਾਘ"}
+    ];
+    let start = months.find(item => month > item.m || (month === item.m && day >= item.d));
+    let startYear = year;
+    if (!start) { start = months[0]; startYear = year - 1; }
+    const elapsed = Math.floor((Date.UTC(year,month-1,day)-Date.UTC(startYear,start.m-1,start.d))/86400000);
+    const toGurmukhi = value => String(value).replace(/[0-9]/g, digit => "੦੧੨੩੪੫੬੭੮੯"[Number(digit)]);
+    const bikramiYear = year + (month >= 3 && !(month === 3 && day < 14) ? 57 : 56);
+    desiNode.textContent = (punjabiDays[weekday] || weekday) + "\\n" + toGurmukhi(elapsed + 1) + " " + start.n + " " + toGurmukhi(bikramiYear);
+    const englishDate = new Intl.DateTimeFormat("en-IN", {timeZone:"Asia/Kolkata",day:"numeric",month:"short",year:"numeric"}).format(new Date());
+    englishNode.textContent = weekday + "\\n" + englishDate;
+  }
+
   // Supabase public configuration. Row Level Security protects all job records.
   const SUPABASE_URL = "https://kbebdetnhfkxnkpdiefd.supabase.co";
   const SUPABASE_KEY = "sb_publishable_51mCCN-NaaylwYSnLyFk2Q_Uovo2lY_";
@@ -2233,7 +2262,7 @@
     });
   }
 
-  setLanguage("en");
+  updateBannerDates();\n  window.setInterval(updateBannerDates, 60000);\n\n  setLanguage("en");
   recordSiteVisit();
   const refreshAnalyticsButton = $("refreshAnalyticsBtn");
   if (refreshAnalyticsButton) refreshAnalyticsButton.addEventListener("click", loadPrivateAnalytics);
