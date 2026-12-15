@@ -1490,3 +1490,34 @@ body>a.brand-banner>.banner-date{
     font-size:clamp(9px,2.8vw,12px)!important;
   }
 }
+
+
+/* Tight date/time badges: shrink the border box to the text. */
+body>a.brand-banner>.banner-date{
+  display:inline-flex!important;
+  width:fit-content!important;
+  max-width:14%!important;
+  min-width:0!important;
+  min-height:0!important;
+  height:auto!important;
+  padding:1px 3px!important;
+  border:1px solid rgba(255,211,89,.72)!important;
+  border-radius:4px!important;
+  box-shadow:none!important;
+  line-height:1.18!important;
+  white-space:pre-line!important;
+}
+@media(max-width:760px){
+  body>a.brand-banner>.banner-date{
+    max-width:20%!important;
+    padding:1px 2px!important;
+    border-radius:3px!important;
+    line-height:1.15!important;
+  }
+}
+@media(max-width:420px){
+  body>a.brand-banner>.banner-date{
+    max-width:22%!important;
+    padding:1px 2px!important;
+  }
+}
