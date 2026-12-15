@@ -42,15 +42,17 @@
         var a=item[0].split("-").map(Number),stamp=Date.UTC(a[0],a[1]-1,a[2]);
         if(stamp<=today)active={stamp:stamp,name:item[1],year:a[0]};
       });
+      var gur=function(v){return String(v).replace(/[0-9]/g,function(n){return "੦੧੨੩੪੫੬੭੮੯"[Number(n)];});};
+      var timeParts=new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",hour:"numeric",minute:"2-digit",hour12:true}).format(now);
+      var punjabiTime=timeParts.replace(/[0-9]/g,function(n){return "੦੧੨੩੪੫੬੭੮੯"[Number(n)];}).replace("am","ਸਵੇਰੇ").replace("pm","ਸ਼ਾਮ");
       if(active){
         var desiDay=Math.floor((today-active.stamp)/86400000)+1;
-        var gur=function(v){return String(v).replace(/[0-9]/g,function(n){return "੦੧੨੩੪੫੬੭੮੯"[Number(n)];});};
         var nanakshahiYear=y-1469+((m>3||(m===3&&d>=14))?1:0);
-        left.textContent=(days[wd]||wd)+"\n"+gur(desiDay)+" "+active.name+" "+gur(nanakshahiYear);
+        left.textContent=(days[wd]||wd)+"\n"+gur(desiDay)+" "+active.name+" "+gur(nanakshahiYear)+"\n"+punjabiTime;
       }else{
-        left.textContent="ਦੇਸੀ ਤਾਰੀਖ\nਅਪਡੇਟ ਜਾਰੀ";
+        left.textContent="ਦੇਸੀ ਤਾਰੀਖ\nਅਪਡੇਟ ਜਾਰੀ\n"+punjabiTime;
       }
-      right.textContent=wd+"\n"+new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",day:"numeric",month:"short",year:"numeric"}).format(now);
+      right.textContent=wd+"\n"+new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",day:"numeric",month:"short",year:"numeric"}).format(now)+"\n"+timeParts;
     }
     paintIndoJobAlertDate();window.setInterval(paintIndoJobAlertDate,60000);
     document.addEventListener("visibilitychange",function(){if(!document.hidden)paintIndoJobAlertDate();});
