@@ -1521,3 +1521,10 @@ body>a.brand-banner>.banner-date{
     padding:1px 2px!important;
   }
 }
+
+
+/* Nudge the compact date/time badges slightly lower on the banner. */
+body>a.brand-banner>.banner-date{top:26%!important}
+@media(max-width:760px){
+  body>a.brand-banner>.banner-date{top:21%!important}
+}
