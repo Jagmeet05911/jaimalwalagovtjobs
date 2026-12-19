@@ -1541,3 +1541,8 @@ body>a.brand-banner>.banner-date{
 }
 @media(max-width:760px){body>a.brand-banner>.banner-date{top:18%!important;max-width:30%!important;padding:2px 4px!important;font-size:clamp(10px,2.8vw,14px)!important;line-height:1.2!important}}
 @media(max-width:420px){body>a.brand-banner>.banner-date{max-width:32%!important;padding:2px 3px!important;font-size:clamp(9px,3vw,12px)!important}}
+
+
+/* Tiny downward adjustment requested for the banner date badges. */
+body>a.brand-banner>.banner-date{top:24%!important}
+@media(max-width:760px){body>a.brand-banner>.banner-date{top:20%!important}}
