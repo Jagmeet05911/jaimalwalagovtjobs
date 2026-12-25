@@ -1591,3 +1591,9 @@ body>a.brand-banner>.banner-date{top:24%!important}
  .job-showcase-layout{grid-template-columns:minmax(0,1fr);gap:10px}
  .job-showcase-layout .home-vertical-notice{width:100%;height:150px;min-height:150px;max-height:150px;margin:0}
 }
+
+
+/* Reading-friendly motion: slow the showcase cards and the vertical updates ticker. */
+.job-showcase-track{animation-duration:210s!important}
+@media(max-width:650px){.job-showcase-track{animation-duration:240s!important}}
+.home-notice-moving{animation-duration:75s!important}
