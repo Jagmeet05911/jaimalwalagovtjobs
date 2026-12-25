@@ -12,7 +12,7 @@
     style.textContent = `
       .job-card[hidden]{display:none!important}.directory-section[hidden]{display:none!important}.job-filter-panel{margin:12px 0 18px;padding:14px;background:#fff;border:1px solid var(--line,#dfe7f1);border-radius:14px;box-shadow:0 6px 18px #203c6408}
       .job-filter-title{display:flex;justify-content:space-between;gap:8px;align-items:center;margin:0 0 10px;font-size:14px;font-weight:800;color:var(--navy,#123b72)}
-      .job-filter-row{display:grid;grid-template-columns:minmax(210px,1.6fr) auto repeat(3,minmax(125px,1fr)) auto;gap:9px;align-items:end}
+      .job-filter-row{display:grid;grid-template-columns:minmax(210px,1.6fr) auto auto repeat(3,minmax(125px,1fr));gap:9px;align-items:end}
       .job-filter-row label{display:grid;gap:5px;font-size:11px;font-weight:800;color:var(--muted,#64748b)}
       .job-filter-row input,.job-filter-row select{width:100%;min-width:0;padding:10px 11px;border:1px solid var(--line,#dfe7f1);border-radius:9px;background:#fff;color:var(--ink,#17243a);font-size:12px}
       .job-filter-row button{min-height:39px;padding:10px 14px;border:1px solid var(--line,#dfe7f1);border-radius:9px;background:#eaf1ff;color:var(--navy,#123b72);font-weight:800;font-size:12px;cursor:pointer}.job-filter-row button[data-filter-search-submit]{background:var(--navy,#123b72);color:#fff;border-color:var(--navy,#123b72)}.job-filter-row label:first-child{min-width:0}.job-filter-row label:first-child input{display:block!important;visibility:visible!important;min-height:39px}
@@ -25,7 +25,7 @@
       .directory-group-title{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
       .share-job-btn{border:1px solid #bfd3ed!important;background:#f2f7ff!important;color:#174b84!important;border-radius:9px;padding:9px 12px;font-size:12px;font-weight:800;cursor:pointer}
       .job-actions{display:flex;flex-wrap:wrap;gap:8px}
-      @media(max-width:760px){.job-filter-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.job-filter-row label:first-child{grid-column:1/-1}.job-filter-row button{width:100%}.job-filter-row button[data-filter-search-submit]{grid-column:1/-1}}
+      @media(max-width:760px){.job-filter-row{grid-template-columns:repeat(2,minmax(0,1fr))}.job-filter-row label:first-child{grid-column:1/-1}.job-filter-row button{width:100%}}
       @media(max-width:420px){.job-filter-row{grid-template-columns:1fr}}
     `;
     document.head.appendChild(style);
@@ -44,10 +44,10 @@
       <div class="job-filter-row">
         <label>🔎 <span>Search jobs</span><input type="search" data-filter-search placeholder="Type job title, post, company or qualification" aria-label="Search jobs"></label>
         <button type="button" data-filter-search-submit>Search</button>
+        <button type="button" data-filter-reset>Reset</button>
         <label>📍 <span>State</span><select data-filter-state><option value="">All States</option></select></label>
         <label>🏢 <span>Department / Field</span><select data-filter-department><option value="">All Fields</option></select></label>
         <label>🎓 <span>Qualification</span><select data-filter-qualification><option value="all">Any Qualification</option><option value="5th">5th Pass</option><option value="8th">8th Pass</option><option value="10th">10th / Matric</option><option value="12th">12th / +2</option><option value="iti">ITI</option><option value="diploma">Diploma</option><option value="graduation">Graduation</option><option value="postgraduation">Post Graduation</option></select></label>
-        <button type="button" data-filter-reset>Reset</button>
       </div>
       <div class="quick-qualifications"><span>Quick select:</span><button type="button" data-quick="5th">5th</button><button type="button" data-quick="8th">8th</button><button type="button" data-quick="10th">10th</button><button type="button" data-quick="12th">12th</button><button type="button" data-quick="iti">ITI</button><button type="button" data-quick="diploma">Diploma</button><button type="button" data-quick="graduation">Graduate</button></div>`;
     container.before(panel);
