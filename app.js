@@ -1087,16 +1087,52 @@
   }
 
   let activeJobSearch = "";
+  let activeJobState = "";
+  let activeJobDepartment = "";
+  let activeJobQualification = "";
 
   function jobMatchesActiveSearch(job) {
-    if (!activeJobSearch) return true;
-    const searchable = [job.title, job.department, job.category, job.location, job.state, job.eligibility, job.qualification, job.description, job.description_en, job.description_pa, job.post_name, job.organization, job.tags]
-      .filter(Boolean).join(" ").toLocaleLowerCase();
-    return searchable.includes(activeJobSearch);
+    const searchable = [job.title, job.department, job.category, job.location, job.state, job.eligibility, job.qualification, job.description, job.description_en, job.description_pa, job.post_name, job.organization, job.tags].filter(Boolean).join(" ").toLocaleLowerCase();
+    if (activeJobSearch && !searchable.includes(activeJobSearch)) return false;
+    if (activeJobState && !String(job.state || job.location || "").toLocaleLowerCase().includes(activeJobState.toLocaleLowerCase())) return false;
+    if (activeJobDepartment && !String(job.department || "").toLocaleLowerCase().includes(activeJobDepartment.toLocaleLowerCase())) return false;
+    const qualification = [job.eligibility, job.qualification].filter(Boolean).join(" ").toLocaleLowerCase();
+    if (activeJobQualification && !qualification.includes(activeJobQualification.toLocaleLowerCase())) return false;
+    return true;
+  }
+
+  function populateJobsDepartmentFilter() {
+    const select = $("jobsDepartmentFilter");
+    if (!select) return;
+    const keep = activeJobDepartment;
+    const departments = [...new Set(jobs.filter(job => job.status === "published" && !["private jobs","results","admit cards","forms / admissions"].includes(String(job.category || "").toLowerCase())).map(job => String(job.department || "").trim()).filter(Boolean))].sort();
+    select.innerHTML = '<option value="">All Departments</option>' + departments.map(value => '<option value="' + escapeHtml(value) + '">' + escapeHtml(value) + '</option>').join("");
+    select.value = departments.includes(keep) ? keep : "";
+    activeJobDepartment = select.value;
+  }
+
+  function setupJobsFilters() {
+    const form = $("jobsFilterForm");
+    if (!form || form.dataset.bound) return;
+    form.dataset.bound = "1";
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      activeJobSearch = String($("jobsKeyword")?.value || "").trim().toLocaleLowerCase();
+      activeJobState = $("jobsStateFilter")?.value || "";
+      activeJobDepartment = $("jobsDepartmentFilter")?.value || "";
+      activeJobQualification = $("jobsQualificationFilter")?.value || "";
+      renderJobs();
+    });
+    $("jobsFilterReset")?.addEventListener("click", () => {
+      form.reset();
+      activeJobSearch = activeJobState = activeJobDepartment = activeJobQualification = "";
+      renderJobs();
+    });
   }
 
   function renderJobs() {
     if (!$("jobsDirectory")) return;
+    populateJobsDepartmentFilter();
     const published = jobs.filter(job =>
       job.status === "published" &&
       !["private jobs", "results", "admit cards", "forms / admissions"].includes(String(job.category || "").toLowerCase()) &&
@@ -1843,6 +1879,9 @@
       }
     );
   }
+
+  /* Initialize government directory keyword and dropdown filters. */
+  setupJobsFilters();
 
   /* Search: connect the visible navigation search form to both job directories. */
   const portalSearchForm = $("portalSearchForm");
