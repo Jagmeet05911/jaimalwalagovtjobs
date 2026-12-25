@@ -1578,3 +1578,16 @@ body>a.brand-banner>.banner-date{top:24%!important}
 .showcase-poster-image{display:block;width:100%;height:96px;object-fit:cover;object-position:center;border-radius:9px;border:1px solid #e7c979;background:#0b2e5a}
 .showcase-poster-card strong{font-size:13px}
 @media(max-width:650px){.showcase-poster-image{height:88px}}
+
+
+/* Place Latest Updates beside the large jobs poster/showcase, not clipped at the viewport edge. */
+.job-showcase-layout{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:16px;align-items:stretch}
+.job-showcase-main{min-width:0}
+.job-showcase-layout .home-vertical-notice{position:relative;inset:auto;top:auto;right:auto;left:auto;transform:none;width:100%;height:100%;min-height:220px;max-height:330px;margin:0;z-index:1}
+.job-showcase-layout .home-vertical-notice>strong{padding:11px 10px;font-size:13px}
+.job-showcase-layout .home-notice-window{padding:6px 10px}
+.job-showcase-layout .home-notice-item{padding:9px 2px;font-size:11px}
+@media(max-width:760px){
+ .job-showcase-layout{grid-template-columns:minmax(0,1fr);gap:10px}
+ .job-showcase-layout .home-vertical-notice{width:100%;height:150px;min-height:150px;max-height:150px;margin:0}
+}
