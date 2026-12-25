@@ -1553,3 +1553,22 @@ body>a.brand-banner>.banner-date{top:24%!important}
 .coming-soon-poster-link{display:block;text-decoration:none}.coming-soon-poster{display:block;width:100%;height:auto;border-radius:15px}
 .coming-soon-item{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:14px;padding:16px;border:1px solid #f1d48c;background:#fffaf0;border-radius:14px}.coming-soon-item h3{margin:7px 0 5px;font-size:19px;color:#173b63}.coming-soon-item p{margin:0 0 6px;color:#45566d;font-size:13px}.coming-soon-item small{color:#805600;font-size:12px}.coming-soon-status{display:inline-block;background:#ffe6a3;color:#694600;border-radius:30px;padding:4px 10px;font-size:10px;font-weight:900;letter-spacing:.7px}.coming-soon-item>a{flex-shrink:0;background:#123b72;color:#fff;text-decoration:none;padding:10px 13px;border-radius:9px;font-size:12px;font-weight:800}
 @media(max-width:650px){.coming-soon-wrap{margin:14px 10px;padding:14px;border-radius:15px}.coming-soon-heading h2{font-size:21px}.coming-soon-item{align-items:flex-start;flex-direction:column}.coming-soon-item>a{align-self:flex-start}}
+
+
+/* Auto-moving India-wide job and upcoming-recruitment showcase */
+.job-showcase-wrap{max-width:1180px;margin:18px auto 22px;padding:20px;background:var(--panel-bg,#fff);border:1px solid var(--line,#dfe7f1);border-radius:18px;box-shadow:var(--shadow,0 8px 24px #10294b0d);overflow:hidden}
+.job-showcase-heading{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:14px}.job-showcase-heading h2{margin:4px 0;color:var(--navy,#123b72);font-size:23px}.job-showcase-heading p{margin:0;color:var(--muted,#64748b);font-size:13px}
+.showcase-live{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;font-size:10px;font-weight:900;color:#16834b;background:#eaf8ef;padding:7px 10px;border-radius:99px}.showcase-live i{width:7px;height:7px;border-radius:50%;background:#19a45b;box-shadow:0 0 0 4px #19a45b22}
+.job-showcase-window{overflow:hidden;position:relative;mask-image:linear-gradient(90deg,transparent,#000 2%,#000 98%,transparent)}
+.job-showcase-track{display:flex;align-items:stretch;gap:12px;width:max-content;animation:jobShowcaseMove 72s linear infinite;padding:3px 0 8px}
+.job-showcase-window:hover .job-showcase-track,.job-showcase-window:focus-within .job-showcase-track{animation-play-state:paused}
+.showcase-card{display:flex;flex-direction:column;justify-content:flex-start;gap:7px;box-sizing:border-box;width:270px;min-height:142px;padding:14px;border:1px solid var(--line,#dfe7f1);border-radius:13px;background:var(--surface,#f8fbff);color:var(--ink,#17243a);text-decoration:none;box-shadow:0 3px 12px #17365b0a;transition:transform .2s,border-color .2s}
+.showcase-card:hover,.showcase-card:focus-visible{transform:translateY(-3px);border-color:#4d8ed1;outline:2px solid #4d8ed133}
+.showcase-card strong{font-size:14px;line-height:1.35}.showcase-card small{font-size:11px;color:var(--muted,#64748b);line-height:1.4}
+.showcase-status{align-self:flex-start;padding:4px 8px;border-radius:30px;background:#e5f0ff;color:#174b84;font-size:9px;font-weight:900;letter-spacing:.6px}
+.showcase-action{margin-top:auto;font-size:11px;font-weight:850;color:#1557a6}
+.showcase-coming{background:#fff9e9;border-color:#efd18b}.showcase-coming .showcase-status{background:#ffe6a3;color:#694600}.showcase-coming .showcase-action{color:#805600}
+.showcase-empty{justify-content:center}.showcase-note{margin:7px 0 0;color:var(--muted,#64748b);font-size:10px}
+@keyframes jobShowcaseMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.job-showcase-track{animation:none;flex-wrap:wrap;width:100%}.job-showcase-window{mask-image:none}}
+@media(max-width:650px){.job-showcase-wrap{margin:12px 9px;padding:14px;border-radius:14px}.job-showcase-heading{align-items:flex-start}.job-showcase-heading h2{font-size:19px}.job-showcase-heading p{font-size:12px}.showcase-card{width:235px;min-height:135px;padding:12px}.job-showcase-track{animation-duration:58s}}
