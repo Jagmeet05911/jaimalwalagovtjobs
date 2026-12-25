@@ -1593,7 +1593,7 @@ body>a.brand-banner>.banner-date{top:24%!important}
 }
 
 
-/* Reading-friendly motion: slow the showcase cards and the vertical updates ticker. */
-.job-showcase-track{animation-duration:210s!important}
-@media(max-width:650px){.job-showcase-track{animation-duration:240s!important}}
-.home-notice-moving{animation-duration:75s!important}
+/* Extra-slow motion so visitors have time to read each update. */
+.job-showcase-track{animation-duration:420s!important}
+@media(max-width:650px){.job-showcase-track{animation-duration:480s!important}}
+.home-notice-moving{animation-duration:180s!important}
