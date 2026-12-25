@@ -1601,6 +1601,26 @@
     const row = cards.join("");
     host.innerHTML = row + row;
     host.setAttribute("aria-label", current.length + " active jobs and upcoming recruitment");
+    if (!host.dataset.bound) {
+      host.dataset.bound = "1";
+      host.addEventListener("click", event => {
+        const link = event.target.closest('a.showcase-card[href^="#job-"]');
+        if (!link) return;
+        event.preventDefault();
+        const hash = link.getAttribute("href");
+        switchView("jobsView");
+        history.replaceState(null, "", hash);
+        const openTarget = () => {
+          const id = decodeURIComponent(hash.slice(5));
+          const target = document.getElementById("job-" + id);
+          if (target) {
+            target.querySelector("details")?.setAttribute("open", "");
+            target.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        };
+        window.setTimeout(openTarget, 180);
+      });
+    }
   }
 
   function renderAll() {
