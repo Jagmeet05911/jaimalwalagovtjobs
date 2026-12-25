@@ -1574,7 +1574,37 @@
     }, 180);
   }
 
+  // Homepage moving showcase: every currently published India-wide vacancy plus verified upcoming notices.
+  function renderJobShowcase() {
+    const host = $("jobShowcaseTrack");
+    if (!host) return;
+    const current = jobs.filter(job =>
+      job.status === "published" &&
+      isDeadlineActive(job) &&
+      !["results", "admit cards", "forms / admissions"].includes(String(job.category || "").toLowerCase())
+    );
+    const cards = current.map(job => {
+      const id = String(job.id || "");
+      const location = getJobLocation(job) || "All India";
+      const href = "#job-" + encodeURIComponent(id);
+      const label = String(job.category || "").toLowerCase() === "private jobs" ? "PRIVATE JOB" : "OPEN JOB";
+      return '<a class="showcase-card" href="' + escapeHtml(href) + '" aria-label="View ' + escapeHtml(job.title) + '">' +
+        '<span class="showcase-status">' + label + '</span><strong>' + escapeHtml(job.title || "Job vacancy") + '</strong>' +
+        '<small>' + escapeHtml(job.department || "Recruitment") + ' · ' + escapeHtml(location) + '</small><span class="showcase-action">View post ↗</span></a>';
+    });
+    cards.push('<a class="showcase-card showcase-coming" href="https://erd.punjab.gov.in/" target="_blank" rel="noopener noreferrer">' +
+      '<span class="showcase-status">COMING SOON</span><strong>Punjab Master Cadre Recruitment</strong>' +
+      '<small>Punjab · Detailed official notification awaited</small><span class="showcase-action">Official recruitment portal ↗</span></a>');
+    if (!current.length) {
+      cards.unshift('<div class="showcase-card showcase-empty"><span class="showcase-status">JOB UPDATES</span><strong>ਨਵੀਆਂ ਭਰਤੀਆਂ ਜਲਦੀ ਇੱਥੇ ਦਿਖਣਗੀਆਂ</strong><small>ਸਾਰੀਆਂ India jobs ਇੱਥੇ ਆਪਣੇ ਆਪ ਚੱਲਣਗੀਆਂ।</small></div>');
+    }
+    const row = cards.join("");
+    host.innerHTML = row + row;
+    host.setAttribute("aria-label", current.length + " active jobs and upcoming recruitment");
+  }
+
   function renderAll() {
+    renderJobShowcase();
     renderLatestJobTicker();
     renderVerticalHomeNotices();
 
@@ -1599,7 +1629,7 @@
     if (window.location.hash.startsWith("#job-") && sharedJobId) {
       window.setTimeout(() => {
         const target = document.getElementById("job-" + sharedJobId);
-        if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
+        if (target) { target.querySelector("details")?.setAttribute("open", ""); target.scrollIntoView({ behavior: "smooth", block: "center" }); }
       }, 250);
     }
   }
