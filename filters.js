@@ -12,7 +12,7 @@
     style.textContent = `
       .job-card[hidden]{display:none!important}.directory-section[hidden]{display:none!important}.job-filter-panel{margin:12px 0 18px;padding:14px;background:#fff;border:1px solid var(--line,#dfe7f1);border-radius:14px;box-shadow:0 6px 18px #203c6408}
       .job-filter-title{display:flex;justify-content:space-between;gap:8px;align-items:center;margin:0 0 10px;font-size:14px;font-weight:800;color:var(--navy,#123b72)}
-      .job-filter-row{display:grid!important;grid-template-columns:minmax(210px,1.6fr) auto auto repeat(3,minmax(125px,1fr))!important;grid-template-areas:"search submit reset state department qualification";gap:9px;align-items:end}
+      .job-filter-row{display:grid!important;grid-template-columns:minmax(190px,1.6fr) repeat(3,minmax(135px,1fr)) auto auto!important;grid-template-areas:"search state department qualification submit reset";gap:9px;align-items:end}
       .job-filter-row label:first-child{grid-area:search}.job-filter-row [data-filter-search-submit]{grid-area:submit}.job-filter-row [data-filter-reset]{grid-area:reset}.job-filter-row label:has([data-filter-state]){grid-area:state}.job-filter-row label:has([data-filter-department]){grid-area:department}.job-filter-row label:has([data-filter-qualification]){grid-area:qualification}
       .job-filter-row button{align-self:end;white-space:nowrap}
       .job-filter-row label{display:grid;gap:5px;font-size:11px;font-weight:800;color:var(--muted,#64748b)}
@@ -27,8 +27,8 @@
       .directory-group-title{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
       .share-job-btn{border:1px solid #bfd3ed!important;background:#f2f7ff!important;color:#174b84!important;border-radius:9px;padding:9px 12px;font-size:12px;font-weight:800;cursor:pointer}
       .job-actions{display:flex;flex-wrap:wrap;gap:8px}
-      @media(max-width:760px){.job-filter-row{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-areas:"search search" "submit reset" "state state" "department department" "qualification qualification"}.job-filter-row label:first-child{grid-column:auto}.job-filter-row button{width:100%}}
-      @media(max-width:420px){.job-filter-row{grid-template-columns:1fr!important;grid-template-areas:"search" "submit" "reset" "state" "department" "qualification"}}
+      @media(max-width:760px){.job-filter-row{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-areas:"search search" "state state" "department department" "qualification qualification" "submit reset"}.job-filter-row label:first-child{grid-column:auto}.job-filter-row button{width:100%}}
+      @media(max-width:420px){.job-filter-row{grid-template-columns:1fr!important;grid-template-areas:"search" "state" "department" "qualification" "submit" "reset"}}
     `;
     document.head.appendChild(style);
   }
