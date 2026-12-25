@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="520" viewBox="0 0 1400 520" role="img" aria-labelledby="title desc">
+<title id="title">Master Cadre recruitment coming soon</title><desc id="desc">IndoJobAlert update: Punjab Master Cadre recruitment detailed notification expected soon. Check official notice before applying.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#09264d"/><stop offset=".58" stop-color="#1456a0"/><stop offset="1" stop-color="#287bd0"/></linearGradient><radialGradient id="glow"><stop stop-color="#78c8ff" stop-opacity=".42"/><stop offset="1" stop-color="#78c8ff" stop-opacity="0"/></radialGradient></defs>
+<rect width="1400" height="520" rx="34" fill="url(#bg)"/><circle cx="1170" cy="85" r="330" fill="url(#glow)"/><circle cx="1270" cy="440" r="220" fill="url(#glow)"/>
+<g fill="none" stroke="#b9e4ff" stroke-opacity=".22" stroke-width="3"><path d="M890 0v520M950 0v520M1010 0v520"/></g>
+<rect x="76" y="58" width="250" height="46" rx="23" fill="#f9c74f"/><text x="201" y="88" font-family="Arial,sans-serif" font-size="22" font-weight="800" text-anchor="middle" fill="#142d4e">COMING SOON</text>
+<text x="76" y="190" font-family="Arial,sans-serif" font-size="62" font-weight="800" fill="#fff">PUNJAB MASTER CADRE</text>
+<text x="78" y="250" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#d8edff">Recruitment update • Detailed notification awaited</text>
+<text x="78" y="322" font-family="Arial,sans-serif" font-size="25" fill="#fff">Subject-wise vacancies • Eligibility • Application dates</text>
+<text x="78" y="365" font-family="Arial,sans-serif" font-size="25" fill="#fff">Official notice and apply link will be added after verification.</text>
+<rect x="78" y="414" width="400" height="58" rx="15" fill="#fff"/><text x="278" y="452" font-family="Arial,sans-serif" font-size="23" font-weight="800" text-anchor="middle" fill="#124477">Follow IndoJobAlert for updates</text>
+<g transform="translate(1060 150)"><rect x="0" y="0" width="220" height="250" rx="24" fill="#fff" fill-opacity=".12" stroke="#d8edff" stroke-opacity=".55" stroke-width="3"/><path d="M55 65h110M55 105h110M55 145h72" stroke="#fff" stroke-width="13" stroke-linecap="round" opacity=".9"/><circle cx="110" cy="205" r="22" fill="#f9c74f"/><path d="M100 205l8 8 15-18" fill="none" stroke="#173b63" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="78" y="500" font-family="Arial,sans-serif" font-size="16" fill="#d8edff">IndoJobAlert • Independent information portal • Verify details on the official recruiting website</text>
+</svg>
