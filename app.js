@@ -1592,7 +1592,8 @@
         '<span class="showcase-status">' + label + '</span><strong>' + escapeHtml(job.title || "Job vacancy") + '</strong>' +
         '<small>' + escapeHtml(job.department || "Recruitment") + ' · ' + escapeHtml(location) + '</small><span class="showcase-action">View post ↗</span></a>';
     });
-    cards.push('<a class="showcase-card showcase-coming" href="https://erd.punjab.gov.in/" target="_blank" rel="noopener noreferrer">' +
+    cards.push('<a class="showcase-card showcase-coming showcase-poster-card" href="https://erd.punjab.gov.in/" target="_blank" rel="noopener noreferrer" aria-label="Punjab Master Cadre recruitment coming soon - official portal">' +
+      '<img class="showcase-poster-image" src="assets/master-cadre-coming-soon.svg?v=2" alt="Punjab Master Cadre recruitment coming soon poster">' +
       '<span class="showcase-status">COMING SOON</span><strong>Punjab Master Cadre Recruitment</strong>' +
       '<small>Punjab · Detailed official notification awaited</small><span class="showcase-action">Official recruitment portal ↗</span></a>');
     if (!current.length) {
