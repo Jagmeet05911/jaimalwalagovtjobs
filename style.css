@@ -1546,3 +1546,10 @@ body>a.brand-banner>.banner-date{
 /* Tiny downward adjustment requested for the banner date badges. */
 body>a.brand-banner>.banner-date{top:24%!important}
 @media(max-width:760px){body>a.brand-banner>.banner-date{top:20%!important}}
+
+/* Upcoming recruitment / Coming Soon feature */
+.coming-soon-wrap{max-width:1120px;margin:20px auto 24px;padding:22px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+.coming-soon-heading{margin-bottom:14px}.coming-soon-kicker{font-size:11px;font-weight:900;letter-spacing:1.5px;color:#b77908}.coming-soon-heading h2{font-size:25px;margin:4px 0;color:var(--navy)}.coming-soon-heading p{margin:0;color:var(--muted);font-size:14px}
+.coming-soon-poster-link{display:block;text-decoration:none}.coming-soon-poster{display:block;width:100%;height:auto;border-radius:15px}
+.coming-soon-item{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:14px;padding:16px;border:1px solid #f1d48c;background:#fffaf0;border-radius:14px}.coming-soon-item h3{margin:7px 0 5px;font-size:19px;color:#173b63}.coming-soon-item p{margin:0 0 6px;color:#45566d;font-size:13px}.coming-soon-item small{color:#805600;font-size:12px}.coming-soon-status{display:inline-block;background:#ffe6a3;color:#694600;border-radius:30px;padding:4px 10px;font-size:10px;font-weight:900;letter-spacing:.7px}.coming-soon-item>a{flex-shrink:0;background:#123b72;color:#fff;text-decoration:none;padding:10px 13px;border-radius:9px;font-size:12px;font-weight:800}
+@media(max-width:650px){.coming-soon-wrap{margin:14px 10px;padding:14px;border-radius:15px}.coming-soon-heading h2{font-size:21px}.coming-soon-item{align-items:flex-start;flex-direction:column}.coming-soon-item>a{align-self:flex-start}}
