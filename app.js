@@ -1090,11 +1090,13 @@
   let activeJobState = "";
   let activeJobDepartment = "";
   let activeJobQualification = "";
+  let activeJobCategory = "";
 
   function jobMatchesActiveSearch(job) {
     const searchable = [job.title, job.department, job.category, job.location, job.state, job.eligibility, job.qualification, job.description, job.description_en, job.description_pa, job.post_name, job.organization, job.tags].filter(Boolean).join(" ").toLocaleLowerCase();
     if (activeJobSearch && !searchable.includes(activeJobSearch)) return false;
-    if (activeJobState && !String(job.state || job.location || "").toLocaleLowerCase().includes(activeJobState.toLocaleLowerCase())) return false;
+    if (activeJobState) { const states = getJobStates(job); if (!states.includes(activeJobState) && !(activeJobState !== "All India" && states.includes("All India"))) return false; }
+    if (activeJobCategory && String(job.category || classifyJob(job)).toLowerCase() !== activeJobCategory.toLowerCase()) return false;
     if (activeJobDepartment && !String(job.department || "").toLocaleLowerCase().includes(activeJobDepartment.toLocaleLowerCase())) return false;
     const qualification = [job.eligibility, job.qualification].filter(Boolean).join(" ").toLocaleLowerCase();
     if (activeJobQualification && !qualification.includes(activeJobQualification.toLocaleLowerCase())) return false;
@@ -1109,6 +1111,14 @@
     select.innerHTML = '<option value="">All Departments</option>' + departments.map(value => '<option value="' + escapeHtml(value) + '">' + escapeHtml(value) + '</option>').join("");
     select.value = departments.includes(keep) ? keep : "";
     activeJobDepartment = select.value;
+    const categorySelect = $("jobsCategoryFilter");
+    if (categorySelect) {
+      const keepCategory = activeJobCategory;
+      const categories = [...new Set(jobs.filter(job => job.status === "published" && !["private jobs","results","admit cards","forms / admissions"].includes(String(job.category || "").toLowerCase())).map(job => String(job.category || classifyJob(job)).trim()).filter(Boolean))].sort();
+      categorySelect.innerHTML = '<option value="">All Types</option>' + categories.map(value => '<option value="' + escapeHtml(value) + '">' + escapeHtml(value) + '</option>').join("");
+      categorySelect.value = categories.includes(keepCategory) ? keepCategory : "";
+      activeJobCategory = categorySelect.value;
+    }
   }
 
   function setupJobsFilters() {
@@ -1121,11 +1131,12 @@
       activeJobState = $("jobsStateFilter")?.value || "";
       activeJobDepartment = $("jobsDepartmentFilter")?.value || "";
       activeJobQualification = $("jobsQualificationFilter")?.value || "";
+      activeJobCategory = $("jobsCategoryFilter")?.value || "";
       renderJobs();
     });
     $("jobsFilterReset")?.addEventListener("click", () => {
       form.reset();
-      activeJobSearch = activeJobState = activeJobDepartment = activeJobQualification = "";
+      activeJobSearch = activeJobState = activeJobDepartment = activeJobQualification = activeJobCategory = "";
       renderJobs();
     });
   }
