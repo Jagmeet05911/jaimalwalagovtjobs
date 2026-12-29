@@ -1096,7 +1096,7 @@
     const searchable = [job.title, job.department, job.category, job.location, job.state, job.eligibility, job.qualification, job.description, job.description_en, job.description_pa, job.post_name, job.organization, job.tags].filter(Boolean).join(" ").toLocaleLowerCase();
     if (activeJobSearch && !searchable.includes(activeJobSearch)) return false;
     if (activeJobState) { const states = getJobStates(job); if (!states.includes(activeJobState) && !(activeJobState !== "All India" && states.includes("All India"))) return false; }
-    if (activeJobCategory && String(job.category || classifyJob(job)).toLowerCase() !== activeJobCategory.toLowerCase()) return false;
+    if (activeJobCategory && String(classifyJob(job)).toLowerCase() !== activeJobCategory.toLowerCase()) return false;
     if (activeJobDepartment && !String(job.department || "").toLocaleLowerCase().includes(activeJobDepartment.toLocaleLowerCase())) return false;
     const qualification = [job.eligibility, job.qualification].filter(Boolean).join(" ").toLocaleLowerCase();
     if (activeJobQualification && !qualification.includes(activeJobQualification.toLocaleLowerCase())) return false;
@@ -1114,7 +1114,7 @@
     const categorySelect = $("jobsCategoryFilter");
     if (categorySelect) {
       const keepCategory = activeJobCategory;
-      const categories = [...new Set(jobs.filter(job => job.status === "published" && !["private jobs","results","admit cards","forms / admissions"].includes(String(job.category || "").toLowerCase())).map(job => String(job.category || classifyJob(job)).trim()).filter(Boolean))].sort();
+      const categories = [...new Set(jobs.filter(job => job.status === "published" && !["private jobs","results","admit cards","forms / admissions"].includes(String(job.category || "").toLowerCase())).map(job => String(classifyJob(job)).trim()).filter(Boolean))].sort();
       categorySelect.innerHTML = '<option value="">All Types</option>' + categories.map(value => '<option value="' + escapeHtml(value) + '">' + escapeHtml(value) + '</option>').join("");
       categorySelect.value = categories.includes(keepCategory) ? keepCategory : "";
       activeJobCategory = categorySelect.value;
@@ -1894,20 +1894,7 @@
   /* Initialize government directory keyword and dropdown filters. */
   setupJobsFilters();
 
-  /* Search: connect the visible navigation search form to both job directories. */
-  const portalSearchForm = $("portalSearchForm");
-  portalSearchForm?.addEventListener("submit", event => {
-    event.preventDefault();
-    activeJobSearch = String($("portalSearchInput")?.value || "").trim().toLocaleLowerCase();
-    const governmentMatches = jobs.filter(job => job.status === "published" && !["private jobs", "results", "admit cards", "forms / admissions"].includes(String(job.category || "").toLowerCase()) && jobMatchesActiveSearch(job));
-    const privateMatches = jobs.filter(job => job.status === "published" && isDeadlineActive(job) && String(job.category || "").toLowerCase() === "private jobs" && jobMatchesActiveSearch(job));
-    renderJobs();
-    renderPrivateJobs();
-    const destination = activeJobSearch && governmentMatches.length === 0 && privateMatches.length > 0 ? "privateJobsView" : "jobsView";
-    switchView(destination);
-    $(destination)?.scrollIntoView({ behavior: "smooth", block: "start" });
-    if (activeJobSearch.length >= 2) recordMemberActivity("search", null, activeJobSearch);
-  });
+  /* Government directory uses the unified jobsFilterForm only. */
 
   if ($("locationFilter")) {
 
