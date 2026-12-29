@@ -1080,7 +1080,7 @@
       engineering: "Engineering", police: "Police", teaching: "Teaching", education: "Teaching",
       defence: "Defence", defense: "Defence", medical: "Medical", health: "Medical",
       courts: "Courts", court: "Courts", agriculture: "Agriculture", it: "IT",
-      "information technology": "IT", other: "Other"
+      "information technology": "IT"
     };
     if (categoryAliases[stored]) return categoryAliases[stored];
     const text = [job.title, job.department, job.eligibility, job.qualification, job.category].join(" ").toLowerCase();
