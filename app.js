@@ -47,7 +47,9 @@
     return {
       id: row.id, title: row.title, department: row.department,
       location: row.location || "Punjab", category: row.category || "Other",
-      eligibility: row.eligibility || "", ageLimit: row.age_limit || "", deadline: row.deadline || "",
+      eligibility: row.eligibility || "", qualification: row.qualification || row.qualification_required || "",
+      state: row.state || "", description: row.description || "", tags: row.tags || "",
+      ageLimit: row.age_limit || "", deadline: row.deadline || "",
       noticeUrl: row.notice_url, applyUrl: row.apply_url || "",
       admitCardUrl: row.admit_card_url || "",
       sourceChecked: row.source_checked || "", status: row.status
@@ -1072,7 +1074,16 @@
   }
 
   function classifyJob(job) {
-    const text = [job.title, job.department, job.eligibility, job.category].join(" ").toLowerCase();
+    const stored = String(job.category || "").trim().toLowerCase();
+    const categoryAliases = {
+      railway: "Railway", railways: "Railway", banking: "Banking", bank: "Banking",
+      engineering: "Engineering", police: "Police", teaching: "Teaching", education: "Teaching",
+      defence: "Defence", defense: "Defence", medical: "Medical", health: "Medical",
+      courts: "Courts", court: "Courts", agriculture: "Agriculture", it: "IT",
+      "information technology": "IT", other: "Other"
+    };
+    if (categoryAliases[stored]) return categoryAliases[stored];
+    const text = [job.title, job.department, job.eligibility, job.qualification, job.category].join(" ").toLowerCase();
     if (/railway|\brrc\b|\brrb\b|locomotive|railway protection force|\brpf\b/.test(text)) return "Railway";
     if (/bank|ibps|sbi|rbi|probationary officer|bank officer|bank assistant/.test(text)) return "Banking";
     if (/b\.tech|btech|b\.e\b|bachelor of engineering|engineer|engineering|junior engineer|assistant engineer|\bje\b|\bae\b|diploma engineer/.test(text)) return "Engineering";
@@ -1092,14 +1103,37 @@
   let activeJobQualification = "";
   let activeJobCategory = "";
 
+  function qualificationMatches(job, selected) {
+    if (!selected) return true;
+    const source = [job.eligibility, job.qualification, job.description, job.title]
+      .filter(Boolean).join(" ").toLocaleLowerCase().replace(/[–—]/g, "-");
+    const groups = [
+      ["5th", ["5th", "fifth", "primary pass"]],
+      ["8th", ["8th", "eighth", "middle pass"]],
+      ["10th", ["10th", "tenth", "matric", "matriculation", "ssc", "secondary"]],
+      ["12th", ["12th", "twelfth", "10+2", "10 plus 2", "intermediate", "senior secondary", "higher secondary"]],
+      ["ITI", ["iti", "industrial training institute"]],
+      ["Diploma", ["diploma", "polytechnic"]],
+      ["Graduate", ["graduate", "graduation", "bachelor", "b.a.", "b.sc", "b.com", "bca", "bba"]],
+      ["Post Graduate", ["post graduate", "postgraduate", "post-graduate", "master", "m.a.", "m.sc", "m.com"]],
+      ["B.Ed", ["b.ed", "bed", "bachelor of education"]],
+      ["B.Tech", ["b.tech", "btech", "b.e.", "bachelor of technology", "bachelor of engineering"]]
+    ];
+    const group = groups.find(([label]) => label.toLowerCase() === selected.toLowerCase());
+    if (!group) return source.includes(selected.toLowerCase());
+    return group[1].some(term => source.includes(term));
+  }
+
   function jobMatchesActiveSearch(job) {
     const searchable = [job.title, job.department, job.category, job.location, job.state, job.eligibility, job.qualification, job.description, job.description_en, job.description_pa, job.post_name, job.organization, job.tags].filter(Boolean).join(" ").toLocaleLowerCase();
     if (activeJobSearch && !searchable.includes(activeJobSearch)) return false;
-    if (activeJobState) { const states = getJobStates(job); if (!states.includes(activeJobState) && !(activeJobState !== "All India" && states.includes("All India"))) return false; }
-    if (activeJobCategory && String(classifyJob(job)).toLowerCase() !== activeJobCategory.toLowerCase()) return false;
-    if (activeJobDepartment && !String(job.department || "").toLocaleLowerCase().includes(activeJobDepartment.toLocaleLowerCase())) return false;
-    const qualification = [job.eligibility, job.qualification].filter(Boolean).join(" ").toLocaleLowerCase();
-    if (activeJobQualification && !qualification.includes(activeJobQualification.toLocaleLowerCase())) return false;
+    if (activeJobState) {
+      const states = getJobStates(job);
+      if (activeJobState === "All India" ? !states.includes("All India") : !states.includes(activeJobState) && !states.includes("All India")) return false;
+    }
+    if (activeJobCategory && classifyJob(job).toLowerCase() !== activeJobCategory.toLowerCase()) return false;
+    if (activeJobDepartment && String(job.department || "").trim().toLocaleLowerCase() !== activeJobDepartment.trim().toLocaleLowerCase()) return false;
+    if (!qualificationMatches(job, activeJobQualification)) return false;
     return true;
   }
 
